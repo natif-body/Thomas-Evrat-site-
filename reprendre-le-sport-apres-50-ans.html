@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">[{"@type": ["LocalBusiness", "SportsActivityLocation"], "@id": "https://evrat-coach.fr/#business", "name": "Thomas Evrat — Coach sportif à domicile", "alternateName": "E.I. EVRAT THOMAS", "description": "Coach sportif à domicile diplômé BPJEPS, spécialisé sport santé & bien-être, dans le sud-ouest lyonnais. 50% d'avance immédiate du crédit d'impôt (service à la personne).", "url": "https://evrat-coach.fr/", "logo": "https://evrat-coach.fr/img/logo-evrat-thomas.png", "image": "https://evrat-coach.fr/img/thomas-evrat-coach-sportif-domicile.jpg", "telephone": "+33627142453", "email": "thomas@evrat-coach.fr", "priceRange": "39€ – 300€", "address": {"@type": "PostalAddress", "streetAddress": "2 rue des vents du sud", "postalCode": "69530", "addressLocality": "Brignais", "addressRegion": "Auvergne-Rhône-Alpes", "addressCountry": "FR"}, "areaServed": [{"@type": "City", "name": "Brignais"}, {"@type": "City", "name": "Saint-Genis-Laval"}, {"@type": "City", "name": "Chaponost"}, {"@type": "City", "name": "Irigny"}, {"@type": "City", "name": "Sainte-Foy-lès-Lyon"}, {"@type": "City", "name": "Tassin-la-Demi-Lune"}, {"@type": "City", "name": "Vourles"}, {"@type": "City", "name": "Mornant"}, {"@type": "City", "name": "Francheville"}, {"@type": "City", "name": "Oullins"}, {"@type": "City", "name": "Pierre-Bénite"}, {"@type": "City", "name": "Vernaison"}, {"@type": "City", "name": "Grigny"}, {"@type": "City", "name": "Montagny"}, {"@type": "City", "name": "Taluyers"}], "founder": {"@type": "Person", "name": "Thomas Evrat"}, "taxID": "83375309800023", "sameAs": ["https://www.linkedin.com/in/thomas-evrat-b39113b1/", "https://www.instagram.com/natif_body/", "https://www.facebook.com/BodyNatif"], "@context": "https://schema.org"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://evrat-coach.fr/"}, {"@type": "ListItem", "position": 2, "name": "Le Mag", "item": "https://evrat-coach.fr/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Reprendre le sport après 50 ans : par où commencer ?", "item": "https://evrat-coach.fr/reprendre-le-sport-apres-50-ans.html"}]}, {"@context": "https://schema.org", "@type": "Article", "headline": "Reprendre le sport après 50 ans : par où commencer ?", "description": "Reprendre le sport après 50 ans sans se blesser ni se décourager : bilan, progressivité, renforcement et régularité. Les conseils d'un coach sportif à domicile.", "image": "https://evrat-coach.fr/img/renforcement-musculaire-elastique.jpg", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "inLanguage": "fr-FR", "author": {"@type": "Person", "name": "Thomas Evrat", "url": "https://evrat-coach.fr/votre-coach.html"}, "publisher": {"@id": "https://evrat-coach.fr/#business"}, "mainEntityOfPage": "https://evrat-coach.fr/reprendre-le-sport-apres-50-ans.html"}]</script>
 </head>
@@ -62,7 +62,7 @@
     <div class="post-cta">
       <h2>Envie d'être accompagné chez vous ?</h2>
       <p>Réservez votre bilan de forme gratuit : 30 minutes pour faire le point sur vos objectifs et construire votre programme.</p>
-      <a class="btn" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener">Réserver votre bilan de forme</a>
+      <a class="btn" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener"><span>Réserver votre bilan de forme</span><span class="btn-ar"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 </article>
@@ -128,6 +128,10 @@
   var h=document.querySelector('.hdr');window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>10);},{passive:true});
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+  document.querySelectorAll('[data-carousel]').forEach(function(t){
+    var nav=t.parentElement.querySelector('.car-nav');if(!nav)return;
+    nav.querySelectorAll('.car-btn').forEach(function(bt){bt.addEventListener('click',function(){var c=t.querySelector(':scope > *');var w=c?c.getBoundingClientRect().width+20:300;t.scrollBy({left:w*parseInt(bt.dataset.dir),behavior:'smooth'});});});
+  });
   var d=document.getElementById('pop');
   if(d&&d.showModal){
     var seen=false;try{seen=sessionStorage.getItem('pop')==='1'}catch(e){}

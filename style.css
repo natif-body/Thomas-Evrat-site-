@@ -901,3 +901,19 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
   .cal,.cal-fallback{min-height:340px}
   .cal-fb-txt .eyebrow{background:rgba(10,10,10,.6)}
 }
+
+/* ================= MOBILE v7 — hero en fond plein écran, photo dézoomée ================= */
+@media (max-width:760px){
+  .hero{margin-top:-82px;padding-top:0}
+  .hero > .wrap.hero-in{padding:0 var(--gut);display:flex;flex-direction:column}
+  .hero-img{order:-1;margin:0 calc(-1*var(--gut))}
+  .hero-img img{height:auto!important;aspect-ratio:1010/1066!important;object-position:50% 50%!important;border-radius:0 0 28px 28px}
+  .hero-img::after{border-radius:0 0 28px 28px;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 18%,rgba(10,10,10,0) 72%,rgba(10,10,10,.85) 92%,#0A0A0A 100%)}
+  .hero-txt > .eyebrow{position:relative;z-index:2;margin:-58px 0 12px;background:rgba(10,10,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hero-txt > h1{position:relative;z-index:2}
+}
+@media (max-width:760px){
+  .hero-img{width:calc(100% + 2*var(--gut))!important;max-width:none!important;margin:0 calc(-1*var(--gut))!important}
+  .hero-img::after{background:linear-gradient(180deg,rgba(10,10,10,.5) 0%,rgba(10,10,10,0) 17%,rgba(10,10,10,0) 82%,rgba(10,10,10,.8) 95%,#0A0A0A 100%)}
+  .hero-txt > .eyebrow{margin-top:-34px}
+}

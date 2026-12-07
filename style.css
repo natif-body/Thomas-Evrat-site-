@@ -917,3 +917,68 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
   .hero-img::after{background:linear-gradient(180deg,rgba(10,10,10,.5) 0%,rgba(10,10,10,0) 17%,rgba(10,10,10,0) 82%,rgba(10,10,10,.8) 95%,#0A0A0A 100%)}
   .hero-txt > .eyebrow{margin-top:-34px}
 }
+
+/* ================= MOBILE v8 ================= */
+.read-more{display:none}
+@media (max-width:760px){
+  .hero-img img{aspect-ratio:1010/995!important}
+  .meth-img img{aspect-ratio:1070/725!important;object-position:50% 50%}
+
+  /* votre coach */
+  .page-hero .photo picture{display:block}
+  .page-hero .photo img[src*="coach-exterieur"]{aspect-ratio:1100/966!important;object-position:50% 50%!important}
+  .page-hero .hero-sub{display:none}
+  .more-txt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .more-txt > *{overflow:hidden;min-height:0}
+  .more-txt{overflow:hidden;max-height:0;transition:max-height .45s ease}
+  .more-txt.open{max-height:1200px}
+  .read-more{display:inline-flex;align-items:center;gap:8px;margin:2px 0 18px;padding:10px 16px;border:1px solid var(--line2);border-radius:99px;background:rgba(244,240,234,.05);color:var(--text);font:700 13.5px/1 var(--sans);cursor:pointer}
+  .read-more::after{content:"";width:7px;height:7px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+  .read-more[aria-expanded="true"]::after{transform:rotate(-135deg)}
+  .split p{font-size:15px;line-height:1.6}
+  .callout{padding:16px;font-size:14px;border-radius:16px}
+  .pills{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .pills li{text-align:center;font-size:12px;padding:9px 6px}
+
+  /* tarifs minimalistes */
+  .p2-m{display:block;margin:2px 0 4px;font-size:15px;color:var(--text)}
+  .p2-m b{color:var(--accent);font-weight:800}
+  .p2-kpi,.p2-math,.calc2{display:none!important}
+  .p2-price s{display:none}
+  .p2-sub{margin-bottom:14px}
+  .p2-chips{display:grid;grid-template-columns:1fr;gap:7px}
+  .p2-chips li{border:0;background:none;padding:0;font-size:13.5px}
+  .p2-rows > div{display:flex;align-items:center;justify-content:space-between}
+  .p2-rows span{font-weight:700;font-size:15.5px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
+  .p2-rows small{text-decoration:none;display:block;font-weight:500;margin-top:6px}
+  .p2-rows s{display:none}
+  .p2-rows b{font-size:26px}
+  .engage2 span{font-size:10px}
+  .p2.carte .p2-chips{display:none}
+}
+@media (min-width:761px){.p2-m{display:none}}
+@media (max-width:760px){
+  /* contact : pleine largeur */
+  .booking > div{width:100%}
+  .mini-steps{display:grid;gap:8px}
+  .mini-steps li{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 58px}
+  .booking .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .booking .chips li{justify-content:center;font-size:12px;padding:9px 4px}
+  .contact-box{width:100%}
+  .coords li{background:rgba(244,240,234,.03);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .contact-box .btn{width:100%}
+  .zones .tags{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .zones .tags li{text-align:center;padding:10px 8px}
+  .zones .tags li.more{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .p2-rows span{text-decoration:none}
+  .p2-rows span::first-line{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:2px}
+  .p2-rows::after{content:"Prix après 50% de crédit d'impôt immédiat (78€ et 98€ avant crédit).";font-size:11.5px;color:var(--dim);line-height:1.4;margin-top:2px}
+  .sub .p2-sub::after{content:" (560€ avant crédit)";color:var(--dim)}
+}
+@media (max-width:760px){
+  .mini-steps li{padding:12px 14px;grid-template-columns:36px 1fr;column-gap:12px;align-items:center}
+  .booking .chips li{font-size:11.5px;white-space:nowrap}
+}
+@media (max-width:760px){.booking .chips{grid-template-columns:.95fr 1.3fr .95fr}.booking .chips li{gap:4px;padding:9px 6px}}

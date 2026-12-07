@@ -48,7 +48,7 @@
       <p class="hero-lead">Depuis 2017, j'accompagne des femmes et des hommes dans tout le sud-ouest lyonnais à reprendre le sport avec une approche tournée vers la santé, le bien-être et des résultats durables.</p>
       <div class="actions"><a class="btn" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener"><span>Réserver votre bilan de forme</span><span class="btn-ar"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
     </div>
-    <figure class="photo"><picture><source srcset="img/thomas-evrat-coach-exterieur.webp" type="image/webp"><img src="img/thomas-evrat-coach-exterieur.jpg" alt="Thomas Evrat, coach sportif à domicile dans le sud-ouest lyonnais" width="1600" height="1066" fetchpriority="high"></picture></figure>
+    <figure class="photo"><picture><source media="(max-width:760px)" srcset="img/thomas-evrat-coach-exterieur-mobile.webp" type="image/webp"><source media="(max-width:760px)" srcset="img/thomas-evrat-coach-exterieur-mobile.jpg"><source srcset="img/thomas-evrat-coach-exterieur.webp" type="image/webp"><img fetchpriority="high" src="img/thomas-evrat-coach-exterieur.jpg" alt="Thomas Evrat, coach sportif à domicile dans le sud-ouest lyonnais" width="1600" height="1066"></picture></figure>
   </div>
 </section>
 
@@ -59,8 +59,11 @@
       <p class="eyebrow">Coaching sportif à domicile</p>
       <h2 class="display" id="approche-t">Une approche humaine, <span>ludique et structurée</span></h2>
       <p><strong>Mon objectif :</strong> vous faire bouger mieux, vous sentir mieux dans votre corps, retrouver de l'énergie, diminuer les douleurs et reprendre confiance, <strong>sans pression et sans vous dégoûter du sport</strong>.</p>
+      <div class="more-txt" id="approche-plus">
       <p>Grâce à mon accompagnement personnalisé <strong>à votre domicile</strong>, je vous aide à <strong>progresser à votre rythme</strong> avec des séances <strong>adaptées, ludiques et motivantes</strong>. Et surtout, avec une méthode qui a permis à de nombreuses personnes de se transformer durablement.</p>
       <p>Je suis <strong>spécialisé dans le sport santé et bien-être</strong>, avec une approche qui respecte votre corps et vos objectifs. J'ai fondé <a href="https://natif-body.fr/" target="_blank" rel="noopener"><strong>NATIF BODY</strong></a>, club de référence du coaching dans l'ouest lyonnais, et <strong>je propose en activité principale mes services de coaching personnalisé exclusivement à domicile</strong>.</p>
+      </div>
+      <button class="read-more" type="button" aria-controls="approche-plus" aria-expanded="false">Lire la suite</button>
       <p class="callout"><strong>Avantage fiscal :</strong> Bénéficiez de <strong>50% de réduction d'impôt immédiate</strong> grâce au service à la personne. Vous ne payez que la moitié du prix affiché !</p>
       <ul class="pills"><li>Coach depuis 2017</li><li>Diplômé BPJEPS</li><li>Certifié Pilates</li><li>Coaching à domicile</li><li>Sport santé & bien-être</li><li>Sud-Ouest Lyonnais</li></ul>
     </div>
@@ -118,6 +121,7 @@
   <a class="mbar-tel" href="tel:+33627142453" aria-label="Appeler le 06 27 14 24 53"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
 </div>
 <script>
+document.addEventListener('click',function(e){var b=e.target.closest('.read-more');if(!b)return;var t=document.getElementById(b.getAttribute('aria-controls'));var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Réduire':'Lire la suite';});
 document.addEventListener('click',function(e){var c=e.target.closest('.cards.full .card');if(c&&window.matchMedia('(max-width:760px)').matches){c.classList.toggle('open');}});
 (function(){var mb=document.querySelector('.mbar'),ha=document.querySelector('.hero .actions,.page-hero .actions');if(!mb||!ha||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){mb.classList.toggle('hide',e[0].isIntersecting)}).observe(ha);})();
 (function(){

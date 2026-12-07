@@ -139,6 +139,7 @@
   <a class="mbar-tel" href="tel:+33627142453" aria-label="Appeler le 06 27 14 24 53"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
 </div>
 <script>
+document.addEventListener('click',function(e){var b=e.target.closest('.read-more');if(!b)return;var t=document.getElementById(b.getAttribute('aria-controls'));var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Réduire':'Lire la suite';});
 document.addEventListener('click',function(e){var c=e.target.closest('.cards.full .card');if(c&&window.matchMedia('(max-width:760px)').matches){c.classList.toggle('open');}});
 (function(){var mb=document.querySelector('.mbar'),ha=document.querySelector('.hero .actions,.page-hero .actions');if(!mb||!ha||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){mb.classList.toggle('hide',e[0].isIntersecting)}).observe(ha);})();
 (function(){

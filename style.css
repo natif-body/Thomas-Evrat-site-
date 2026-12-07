@@ -836,3 +836,68 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
   .acard img{grid-column:1}
   .tags li:nth-child(n+9):not(.more){display:none}
 }
+
+/* ================= MOBILE v6 ================= */
+@media (max-width:760px){
+  /* hero : photo entière (matériel visible), titre en dessous */
+  .hero{margin-top:0;padding-top:14px}
+  .hero > .wrap.hero-in{padding:0 var(--gut);display:flex;flex-direction:column}
+  .hero-img{order:-1}
+  .hero-img img{height:auto!important;aspect-ratio:1010/936!important;object-position:50% 50%!important;border-radius:24px}
+  .hero-img::after{border-radius:24px;background:linear-gradient(180deg,rgba(10,10,10,0) 70%,rgba(10,10,10,.35) 100%)}
+  .hero-txt > .eyebrow{margin:20px 0 12px;align-self:flex-start;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-txt > h1{margin:0;text-shadow:none}
+  .hero-txt > .hero-lead{margin:14px 0 0}
+  .hero-txt > .actions{margin:20px 0 0}
+
+  /* méthode : photo plus petite, juste les deux */
+  .meth-img img{aspect-ratio:16/10;height:auto;max-height:none;object-fit:cover;object-position:55% 30%}
+
+  /* votre coach : visages centrés */
+  .page-hero .photo img[src*="coach-exterieur"]{aspect-ratio:5/4;max-height:none;object-position:8% 50%}
+  .photo img[src*="seance-coaching-client"]{aspect-ratio:4/3;max-height:none;object-position:50% 13%}
+
+  /* contact : agenda en premier */
+  .booking{display:flex;flex-direction:column;gap:22px}
+  .booking > .cal{order:-1}
+  .cal,.cal-fallback{min-height:260px}
+
+  /* tarifs : version téléphone */
+  .plans2{gap:14px}
+  .p2{padding:18px 16px;border-radius:22px}
+  .p2-top{margin-bottom:8px}
+  .plan-k{font-size:10px}
+  .badge2{font-size:9px;padding:5px 8px}
+  .p2-price{margin:4px 0 2px;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .p2-price b{font-size:40px}
+  .p2-price s{font-size:14px}
+  .p2-sub{font-size:12.5px;margin-bottom:12px}
+  .p2-kpi{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin:0 0 12px}
+  .p2-kpi .big{grid-column:auto}
+  .p2-kpi div{min-height:0;padding:10px 8px;border-radius:12px;text-align:center}
+  .p2-kpi b,.p2-kpi .big b{font-size:20px}
+  .p2-kpi span{font-size:10.5px;margin-top:3px}
+  .p2-math{display:none}
+  .p2-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+  .p2-chips li{font-size:11.5px;padding:7px 9px;border-radius:10px;line-height:1.25}
+  .p2 .btn{min-height:50px;font-size:14px}
+  .engage2{margin-top:10px}
+  .p2-rows{gap:8px;margin-bottom:12px}
+  .p2-rows > div{padding:11px 12px;border-radius:12px}
+  .p2-rows span{font-size:13.5px}
+  .p2-rows small{font-size:11px}
+  .p2-rows b{font-size:24px}
+  .p2-rows s{font-size:12px}
+  .calc2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:14px;border-radius:18px}
+  .calc2 > div{text-align:center}
+  .calc2 b{font-size:20px}
+  .calc2 span{font-size:9px}
+  .calc2 i{font-size:16px}
+  .calc2 p{flex-basis:100%;font-size:10.5px;margin-top:8px}
+}
+@media (max-width:760px){
+  .p2-rows{margin:10px 0 12px!important}
+  .p2.carte{min-height:0}
+  .cal,.cal-fallback{min-height:340px}
+  .cal-fb-txt .eyebrow{background:rgba(10,10,10,.6)}
+}

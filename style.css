@@ -559,3 +559,50 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero-img img{object-position:50% 30%}
 .page-hero .photo img{aspect-ratio:4/3.2;object-position:50% 35%}
 .door.big img{object-position:50% 25%}
+
+/* ---------- corrections v3.1 ---------- */
+.ibox svg,.ibox .ico{display:block;margin:auto}
+.ibox{line-height:0}
+/* bulles du hero : autour du visage, jamais dessus */
+.hero-img img{object-position:50% 12%}
+.chip.c1{left:-56px;top:auto;bottom:34%}
+.chip.c2{right:-44px;top:auto;bottom:20%}
+.chip.c3{left:-32px;top:auto;bottom:6%}
+@media (max-width:960px){.chip.c1{left:-12px}.chip.c2{right:-12px}.chip.c3{left:-12px}}
+@media (max-width:760px){
+  .hero-img{display:flex;flex-wrap:wrap;gap:8px}
+  .hero-img img{flex-basis:100%;margin-bottom:6px}
+  .chip,.chip.c1,.chip.c2,.chip.c3{position:static;animation:none;font-size:12px;padding:9px 12px;box-shadow:none}
+  .hero-img::after{bottom:auto;height:calc(100% - 0px);display:none}
+}
+/* tarifs : chiffres bien dans les bulles */
+.p2-kpi{grid-template-columns:1.2fr 1fr 1fr}
+.p2-kpi div{display:flex;flex-direction:column;justify-content:center;min-height:104px;padding:18px 16px}
+.p2-kpi b{font-size:30px;white-space:nowrap}
+.p2-kpi .big b{font-size:40px}
+.p2-kpi span{margin-top:8px;line-height:1.3}
+.tarifs-hero{align-items:center}
+.tarifs-hero .photo img{aspect-ratio:4/3;object-position:50% 40%}
+/* agenda */
+.cal{min-height:520px}
+.cal-fallback{position:relative;min-height:520px;display:flex;align-items:flex-end;isolation:isolate}
+.cal-fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2}
+.cal-fallback::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.05) 25%,rgba(10,10,10,.92) 70%)}
+.cal-fb-txt{padding:32px}
+.cal-fb-txt h3{font:700 clamp(24px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.03em;margin-bottom:10px}
+.cal-fb-txt p{color:var(--muted)}
+.cal-fb-txt .btn{margin-top:10px}
+.cal:not(.loaded) .calendly-inline-widget{height:0!important;overflow:hidden}
+.cal.loaded .cal-fallback{display:none}
+@media (max-width:760px){.cal,.cal-fallback{min-height:440px}.cal-fb-txt{padding:24px 20px}.p2-kpi{grid-template-columns:1fr 1fr}.p2-kpi .big{grid-column:1/-1}.p2-kpi div{min-height:88px}}
+@media (min-width:761px){
+  .chip.c1{left:-72px;top:24%;bottom:auto}
+  .chip.c2{right:-56px;top:42%;bottom:auto}
+  .chip.c3{left:-40px;top:auto;bottom:5%}
+}
+@media (min-width:761px){.chip.c2{top:7%;right:-48px}.chip.c1{top:30%}}
+.coords span.ibox{display:grid;place-items:center;color:#fff;line-height:0}
+.coords span.ibox .ico{width:20px;height:20px}
+.gallery img[src*="client-rowing"]{object-position:50% 12%}
+.gallery img[src*="client-cardio"]{object-position:50% 20%}
+html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}

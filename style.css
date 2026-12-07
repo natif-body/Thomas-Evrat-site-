@@ -617,3 +617,88 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
 .door img[src*="coaching-fentes"]{object-position:30% 40%}
 .door img[src*="trx-a-domicile"]{height:60%;object-position:64% 50%}
 .door:has(img[src*="trx-a-domicile"])::after{background:linear-gradient(180deg,rgba(10,10,10,0) 42%,rgba(10,10,10,.9) 68%,rgba(10,10,10,.98) 100%)}
+
+/* ================= MOBILE v4 — optimisation téléphone ================= */
+@media (max-width:760px){
+  :root{--sec:56px;--gut:18px}
+  body{font-size:15.5px;line-height:1.6}
+  p{margin-bottom:12px}
+  .display{font-size:clamp(25px,7vw,30px);line-height:1.08}
+  .display.xl{font-size:clamp(31px,8.8vw,37px);line-height:1.04}
+  .sec-head{margin-bottom:22px}
+  .eyebrow{margin-bottom:12px}
+
+  /* --- HERO accueil : photo plein écran sous le header, titre en surimpression --- */
+  .hero{margin-top:-82px;padding-top:0}
+  .hero::before{display:none}
+  .hero > .wrap.hero-in{padding:0;display:grid;grid-template-columns:1fr;gap:0}
+  .hero-txt{display:contents}
+  .hero-img{grid-area:1/1;order:0;position:relative;margin:0;width:100%;display:block}
+  .hero-img img{display:block;width:100%;height:min(66svh,560px);aspect-ratio:auto;object-fit:cover;object-position:50% 18%;border-radius:0 0 28px 28px;box-shadow:none;margin:0}
+  .hero-img::after{display:block;content:"";position:absolute;inset:0;border:0;border-radius:0 0 28px 28px;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 22%,rgba(10,10,10,0) 45%,rgba(10,10,10,.92) 88%,#0A0A0A 100%)}
+  .hero-img .chip{display:none}
+  .hero-txt > .eyebrow{grid-area:1/1;align-self:end;justify-self:start;z-index:2;margin:0 var(--gut) 118px;background:rgba(10,10,10,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hero-txt > h1{grid-area:1/1;align-self:end;z-index:2;margin:0 var(--gut) 18px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .hero-txt > .hero-sub,.hero-txt > .rating{display:none}
+  .hero-txt > .hero-lead{margin:18px var(--gut) 0;font-size:15.5px}
+  .hero-txt > .actions{margin:20px var(--gut) 0}
+  .hero > .wrap:not(.hero-in){padding:0 var(--gut)}
+  .kpis{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:26px}
+  .kpis li{padding:12px 8px;border-radius:14px;text-align:center}
+  .kpis b{font-size:20px}
+  .kpis span{font-size:10.5px;margin-top:6px;line-height:1.25}
+  .ticker{margin-top:30px;padding:11px 0}
+  .ticker-in{font-size:13px}
+
+  /* --- heros des pages : texte d'abord, photo compacte --- */
+  .page-hero{padding-top:20px}
+  .page-hero .photo{order:2}
+  .page-hero .photo img,.tarifs-hero .photo img{aspect-ratio:16/10;max-height:230px;border-radius:20px}
+  .page-hero .split{gap:20px}
+
+  /* --- photos dans les sections : jamais plus haut que ~1/3 d'écran --- */
+  .photo img,.photo.tall img{aspect-ratio:4/3;max-height:280px;border-radius:20px}
+  .split.rev > figure{order:2}
+  .meth-img img{aspect-ratio:16/10;max-height:230px;object-fit:cover}
+  .meth-img figcaption{font-size:12px}
+
+  /* --- cartes "Découvrir" : plus compactes --- */
+  .door,.door.big{flex:0 0 72%;aspect-ratio:3/4;max-height:380px}
+  .door-txt{padding:18px}
+  .door b{font-size:19px}
+  .door-l{font-size:13px;padding-top:10px}
+
+  /* --- cartes & blocs --- */
+  .card,.cards > *{padding:20px}
+  .cards{gap:10px}
+  .tf{flex-basis:80%}
+  .tf img{max-height:300px;object-fit:cover}
+  .review{padding:22px}
+  .faq-q{font-size:15px}
+  .cta-card,.final-cta{padding:26px 22px}
+
+  /* --- footer compact (2 colonnes) --- */
+  .ftr{padding-top:44px}
+  .ftr-grid{grid-template-columns:1fr 1fr;gap:26px 18px}
+  .ftr-brand{grid-column:1/-1}
+  .ftr-brand img{height:38px;margin-bottom:12px}
+  .ftr-brand p{font-size:13px}
+  .ftr-t{font-size:10px;margin-bottom:12px}
+  .ftr-links{gap:7px;font-size:13.5px}
+  .ftr-grid > div:nth-child(4){grid-column:1/-1}
+  .ftr-bot{margin-top:28px;font-size:12px}
+}
+@media (max-width:760px){
+  .tarifs-hero .photo{display:none}
+  .page-hero .hero-sub{font-size:14px;margin:12px 0 8px}
+}
+@media (max-width:760px){
+  .cards.full{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 calc(-1*var(--gut));padding:0 var(--gut) 10px;scrollbar-width:none}
+  .cards.full::-webkit-scrollbar{display:none}
+  .cards.full > .card{flex:0 0 84%;scroll-snap-align:start}
+}
+@media (max-width:760px){
+  .cards.full,.gallery,.transfos,.doors,.arts{scroll-padding-inline:var(--gut)}
+}
+@media (max-width:760px){.wrap.gallery{margin-left:0;margin-right:0}}
+@media (max-width:760px){.mbar{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .35s}.mbar.hide{transform:translateY(150%);opacity:0;pointer-events:none}}

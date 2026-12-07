@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://evrat-coach.fr/sitemap.xml

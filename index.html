@@ -1,1674 +1,207 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thomas Evrat - Coach Sportif à Domicile | Sud-Ouest Lyonnais</title>
-    <meta name="description" content="Coach sportif diplômé d'État à domicile dans le sud-ouest lyonnais. 9 ans d'expérience. Remise en forme, sport santé, préparation physique. Crédit d'impôt 50%.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            color: #fff;
-            line-height: 1.6;
-            background: #000;
-        }
-
-        /* Header */
-        header {
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(20px);
-            padding: 1rem 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(230, 57, 70, 0.2);
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            z-index: 1001;
-        }
-
-        .logo {
-            height: 50px;
-            width: auto;
-        }
-
-        /* Menu burger */
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 10px;
-            z-index: 1001;
-        }
-
-        .menu-toggle span {
-            width: 30px;
-            height: 3px;
-            background: #fff;
-            transition: all 0.3s;
-            border-radius: 2px;
-        }
-
-        .menu-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
-        }
-
-        .menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .menu-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        nav {
-            display: block;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 1.1rem;
-        }
-
-        nav a:hover {
-            color: #e63946;
-        }
-
-        /* Hero Section */
-        .hero {
-            margin-top: 80px;
-            height: 100vh;
-            /* REMPLACEZ par votre photo de couverture */
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="%23333" stroke-width="1"/></pattern></defs><rect fill="%23111" width="1920" height="1080"/><rect fill="url(%23grid)" width="1920" height="1080"/></svg>');
-            /* Exemple : background: url('votre-photo.jpg'); */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: #fff;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(230, 57, 70, 0.8) 0%, rgba(0, 0, 0, 0.85) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            padding: 1.5rem;
-            animation: fadeInUp 1.2s ease-out;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 0.8rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
-            line-height: 1.1;
-        }
-
-        .hero h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            font-weight: 300;
-            letter-spacing: 1px;
-            text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            line-height: 1.7;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
-            font-weight: 300;
-        }
-
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            gap: 4rem;
-            margin-bottom: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 3.5rem;
-            font-weight: 900;
-            color: #fff;
-            display: block;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-        }
-
-        .stat-label {
-            font-size: 1rem;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 0.5rem;
-        }
-
-        /* Étapes du parcours */
-        .etapes-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-            margin-top: 4rem;
-        }
-
-        .etape-card {
-            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(30, 30, 30, 0.95) 100%);
-            padding: 3rem 2rem;
-            border-radius: 25px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 1px solid rgba(230, 57, 70, 0.2);
-        }
-
-        .etape-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.3);
-            border-color: #e63946;
-        }
-
-        .etape-number {
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%);
-            color: #fff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 900;
-            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.5);
-        }
-
-        .etape-icon {
-            font-size: 4rem;
-            margin: 2rem 0 1.5rem 0;
-            filter: drop-shadow(0 0 20px rgba(230, 57, 70, 0.3));
-        }
-
-        .etape-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #fff;
-            font-weight: 700;
-        }
-
-        .etape-card p {
-            color: #aaa;
-            line-height: 1.8;
-            font-size: 1.05rem;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: #fff;
-            color: #e63946;
-            padding: 1.3rem 3.5rem;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(230, 57, 70, 0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .cta-button:hover::before {
-            left: 100%;
-        }
-
-        .cta-button:hover {
-            background: #e63946;
-            color: #fff;
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 15px 50px rgba(230, 57, 70, 0.5);
-        }
-
-        /* Section commune */
-        section {
-            padding: 8rem 2rem;
-            background: #000;
-            position: relative;
-        }
-
-        section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 50% 50%, rgba(230, 57, 70, 0.03) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 900;
-            color: #fff;
-            position: relative;
-            padding-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 120px;
-            height: 5px;
-            background: linear-gradient(90deg, transparent, #e63946, transparent);
-            border-radius: 10px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            font-size: 1.3rem;
-            color: #999;
-            margin-bottom: 4rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            font-weight: 300;
-        }
-
-        /* À propos */
-        #about {
-            background: #000;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5rem;
-            align-items: center;
-            margin-top: 4rem;
-        }
-
-        .about-text h3 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            color: #e63946;
-            font-weight: 900;
-            text-transform: uppercase;
-        }
-
-        .about-text p {
-            font-size: 1.15rem;
-            margin-bottom: 2rem;
-            line-height: 2;
-            color: #ccc;
-        }
-
-        .about-highlights {
-            list-style: none;
-            margin-top: 2.5rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .about-highlights li {
-            padding: 1rem 1.5rem;
-            padding-left: 3rem;
-            position: relative;
-            font-size: 1rem;
-            background: rgba(230, 57, 70, 0.05);
-            border-left: 3px solid #e63946;
-            border-radius: 5px;
-            color: #fff;
-        }
-
-        .about-highlights li::before {
-            content: '✓';
-            position: absolute;
-            left: 1rem;
-            color: #e63946;
-            font-weight: bold;
-            font-size: 1.3rem;
-        }
-
-        .about-photos {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .about-photo-item {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(230, 57, 70, 0.2);
-            transition: transform 0.4s;
-            position: relative;
-        }
-
-        .about-photo-item:hover {
-            transform: scale(1.05);
-        }
-
-        .about-photo-item::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.7) 100%);
-        }
-
-        .about-photo-large {
-            grid-column: 1 / -1;
-        }
-
-        .about-image {
-            text-align: center;
-        }
-
-        .about-image img {
-            max-width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        /* Prestations */
-        .prestations-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .prestations-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .prestation-card {
-            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(30, 30, 30, 0.95) 100%);
-            backdrop-filter: blur(10px);
-            padding: 3rem 2.5rem;
-            border-radius: 25px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-            text-align: center;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 1px solid rgba(230, 57, 70, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .prestation-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, #e63946, #ff6b6b);
-            transform: scaleX(0);
-            transition: transform 0.4s;
-        }
-
-        .prestation-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .prestation-card:hover {
-            transform: translateY(-15px);
-            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.4);
-            border-color: #e63946;
-        }
-
-        .prestation-icon {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
-            filter: drop-shadow(0 0 20px rgba(230, 57, 70, 0.3));
-        }
-
-        .prestation-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-            color: #fff;
-            font-weight: 700;
-        }
-
-        .prestation-card p {
-            color: #aaa;
-            line-height: 1.9;
-            font-size: 1.05rem;
-        }
-
-        /* Zones d'intervention */
-        #zones {
-            background: #000;
-        }
-
-        .zones-content {
-            text-align: center;
-            margin-top: 2rem;
-        }
-
-        .zones-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .zone-tag {
-            background: linear-gradient(135deg, #e63946 0%, #ff6b6b 100%);
-            color: #fff;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1.05rem;
-            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.3);
-            transition: all 0.3s;
-        }
-
-        .zone-tag:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.5);
-        }
-
-        /* Avantages */
-        .avantages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .avantage-card {
-            background: #fff;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        .avantage-card h3 {
-            font-size: 1.3rem;
-            margin: 1rem 0;
-            color: #e63946;
-        }
-
-        .avantage-card p {
-            color: #666;
-        }
-
-        /* Tarifs */
-        #tarifs {
-            background: #000;
-        }
-
-        .tarifs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .tarif-card {
-            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(30, 30, 30, 0.95) 100%);
-            padding: 3rem 2.5rem;
-            border-radius: 25px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            text-align: center;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 2px solid rgba(230, 57, 70, 0.2);
-            position: relative;
-        }
-
-        .tarif-card:hover {
-            border-color: #e63946;
-            transform: scale(1.03);
-            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.4);
-        }
-
-        .tarif-card.popular {
-            border-color: #e63946;
-            position: relative;
-            box-shadow: 0 15px 50px rgba(230, 57, 70, 0.4);
-        }
-
-        .popular-badge {
-            position: absolute;
-            top: -15px;
-            right: 20px;
-            background: linear-gradient(135deg, #e63946, #ff6b6b);
-            color: #fff;
-            padding: 0.5rem 1.5rem;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.4);
-        }
-
-        .tarif-card h3 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            color: #fff;
-            font-weight: 700;
-        }
-
-        .price {
-            font-size: 3rem;
-            font-weight: 700;
-            color: #e63946;
-            margin: 1rem 0;
-        }
-
-        .price-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .price-original {
-            font-size: 1.8rem;
-            color: #999;
-            text-decoration: line-through;
-            font-weight: 500;
-        }
-
-        .price-detail {
-            color: #666;
-            font-size: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .tarif-features {
-            list-style: none;
-            margin: 2rem 0;
-            text-align: left;
-        }
-
-        .tarif-features li {
-            padding: 0.8rem 0;
-            padding-left: 2rem;
-            position: relative;
-            color: #333;
-        }
-
-        .tarif-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: #e63946;
-            font-weight: bold;
-        }
-
-        .credit-impot {
-            background: #e63946;
-            color: #fff;
-            padding: 3rem 2rem;
-            text-align: center;
-            margin: 4rem 0;
-            border-radius: 10px;
-        }
-
-        .credit-impot h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .credit-impot p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0;
-        }
-
-        @media (max-width: 768px) {
-            .credit-impot {
-                flex-direction: column !important;
-                text-align: center !important;
-            }
-        }
-
-        /* Contact */
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            margin-top: 3rem;
-        }
-
-        .contact-info h3 {
-            font-size: 1.8rem;
-            margin-bottom: 2rem;
-            color: #e63946;
-        }
-
-        .contact-detail {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
-        .contact-detail strong {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #000;
-        }
-
-        .contact-detail a {
-            color: #e63946;
-            text-decoration: none;
-        }
-
-        .contact-detail a:hover {
-            text-decoration: underline;
-        }
-
-        .contact-cta {
-            margin-top: 2rem;
-        }
-
-        /* Footer */
-        footer {
-            background: #000;
-            color: #fff;
-            padding: 5rem 2rem 3rem 2rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .footer-gallery {
-            margin-bottom: 3rem;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .gallery-item {
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform 0.3s;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-        }
-
-        .gallery-item:hover {
-            transform: scale(1.05);
-        }
-
-        .gallery-item svg,
-        .gallery-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .footer-info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            text-align: left;
-        }
-
-        .footer-section h4 {
-            color: #e63946;
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-
-        .footer-section p {
-            margin-bottom: 0.8rem;
-            color: #ccc;
-            line-height: 1.8;
-        }
-
-        .footer-section a {
-            color: #fff;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-section a:hover {
-            color: #e63946;
-        }
-
-        .footer-links-vertical {
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-        }
-
-        .footer-links-vertical a {
-            color: #ccc;
-            font-size: 1.05rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-links a {
-            color: #fff;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: #e63946;
-        }
-
-        /* Galerie Mosaïque Premium */
-        .masonry-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
-        }
-
-        .gallery-item-masonry {
-            position: relative;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            cursor: pointer;
-        }
-
-        .gallery-item-masonry:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 60px rgba(230, 57, 70, 0.4);
-        }
-
-        .gallery-large {
-            grid-column: span 2;
-        }
-
-        .gallery-item-masonry svg,
-        .gallery-item-masonry img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s;
-        }
-
-        .gallery-item-masonry:hover svg,
-        .gallery-item-masonry:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 2rem;
-            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 100%);
-            transform: translateY(100%);
-            transition: transform 0.4s;
-        }
-
-        .gallery-item-masonry:hover .gallery-overlay {
-            transform: translateY(0);
-        }
-
-        .gallery-overlay p {
-            color: #fff;
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin: 0;
-        }
-
-        @media (max-width: 768px) {
-            .masonry-gallery {
-                grid-template-columns: 1fr;
-            }
-            
-            .gallery-large {
-                grid-column: span 1;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
-
-            nav {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background: #000;
-                transition: right 0.3s ease;
-                padding-top: 80px;
-            }
-
-            nav.active {
-                right: 0;
-            }
-
-            nav ul {
-                flex-direction: column;
-                gap: 0;
-                padding: 2rem;
-            }
-
-            nav ul li {
-                border-bottom: 1px solid #333;
-            }
-
-            nav a {
-                display: block;
-                padding: 1.5rem 0;
-                font-size: 1.3rem;
-            }
-
-            .hero {
-                height: 100vh;
-                background-attachment: scroll;
-            }
-
-            .hero-content {
-                flex-direction: column !important;
-                text-align: center !important;
-            }
-
-            .hero-content > div:first-child {
-                width: 250px !important;
-            }
-
-            .hero-content > div:last-child {
-                text-align: center !important;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-                letter-spacing: 1px;
-            }
-
-            .hero h2 {
-                font-size: 1.3rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .hero-stats {
-                gap: 2rem;
-            }
-
-            .stat-number {
-                font-size: 2.5rem;
-            }
-
-            .stat-label {
-                font-size: 0.8rem;
-            }
-
-            .about-content,
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .header-content {
-                padding: 0 1rem;
-            }
-
-            .cta-button {
-                padding: 1rem 2.5rem;
-                font-size: 1rem;
-            }
-
-            .prestations-grid,
-            .tarifs-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (min-width: 769px) {
-            nav {
-                display: block !important;
-            }
-        }
-
-        /* Smooth scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach sportif à domicile à Brignais & sud-ouest lyonnais | Thomas Evrat</title>
+<meta name="claude:search" content="Site vitrine multi-pages d'un coach sportif à domicile : accueil, présentation du coach, prestations, tarifs avec crédit d'impôt, contact et réservation de bilan. Thème sombre premium, titres larges en capitales et accents rouges, photos de séances.">
+<meta name="description" content="Thomas Evrat, coach sportif à domicile diplômé BPJEPS depuis 2017 : sport santé, perte de poids, Pilates, renforcement. Brignais, Chaponost, Saint-Genis-Laval… 50% de crédit d'impôt immédiat.">
+<link rel="canonical" href="https://evrat-coach.fr/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="geo.region" content="FR-69">
+<meta name="geo.placename" content="Brignais">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Thomas Evrat — Coach sportif à domicile">
+<meta property="og:title" content="Coach sportif à domicile à Brignais & sud-ouest lyonnais | Thomas Evrat">
+<meta property="og:description" content="Thomas Evrat, coach sportif à domicile diplômé BPJEPS depuis 2017 : sport santé, perte de poids, Pilates, renforcement. Brignais, Chaponost, Saint-Genis-Laval… 50% de crédit d'impôt immédiat.">
+<meta property="og:url" content="https://evrat-coach.fr/">
+<meta property="og:image" content="https://evrat-coach.fr/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@type": ["LocalBusiness", "SportsActivityLocation"], "@id": "https://evrat-coach.fr/#business", "name": "Thomas Evrat — Coach sportif à domicile", "alternateName": "E.I. EVRAT THOMAS", "description": "Coach sportif à domicile diplômé BPJEPS, spécialisé sport santé & bien-être, dans le sud-ouest lyonnais. 50% d'avance immédiate du crédit d'impôt (service à la personne).", "url": "https://evrat-coach.fr/", "logo": "https://evrat-coach.fr/img/logo-evrat-thomas.png", "image": "https://evrat-coach.fr/img/thomas-evrat-coach-sportif-domicile.jpg", "telephone": "+33627142453", "email": "thomas@evrat-coach.fr", "priceRange": "39€ – 300€", "address": {"@type": "PostalAddress", "streetAddress": "2 rue des vents du sud", "postalCode": "69530", "addressLocality": "Brignais", "addressRegion": "Auvergne-Rhône-Alpes", "addressCountry": "FR"}, "areaServed": [{"@type": "City", "name": "Brignais"}, {"@type": "City", "name": "Saint-Genis-Laval"}, {"@type": "City", "name": "Chaponost"}, {"@type": "City", "name": "Irigny"}, {"@type": "City", "name": "Sainte-Foy-lès-Lyon"}, {"@type": "City", "name": "Tassin-la-Demi-Lune"}, {"@type": "City", "name": "Vourles"}, {"@type": "City", "name": "Mornant"}, {"@type": "City", "name": "Francheville"}, {"@type": "City", "name": "Oullins"}, {"@type": "City", "name": "Pierre-Bénite"}, {"@type": "City", "name": "Vernaison"}, {"@type": "City", "name": "Grigny"}, {"@type": "City", "name": "Montagny"}, {"@type": "City", "name": "Taluyers"}], "founder": {"@type": "Person", "name": "Thomas Evrat"}, "taxID": "83375309800023", "sameAs": ["https://www.linkedin.com/in/thomas-evrat-b39113b1/", "https://www.instagram.com/natif_body/", "https://www.facebook.com/BodyNatif"], "@context": "https://schema.org"}, {"@context": "https://schema.org", "@type": "Review", "itemReviewed": {"@id": "https://evrat-coach.fr/#business"}, "author": {"@type": "Person", "name": "Pierre"}, "reviewRating": {"@type": "Rating", "ratingValue": 5, "bestRating": 5}, "reviewBody": "Thomas est le coach qui m'a permis de perdre 16kg. À plus de 50 ans, je pensais que cela serait difficile et pourtant c'est une réussite."}]</script>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-content">
-            <div class="logo-container">
-                <div class="logo-placeholder">
-                    <svg width="180" height="60" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="100%" height="100%" fill="#1a1a1a" rx="5"/>
-                        <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="12">Votre Logo Ici</text>
-                    </svg>
-                </div>
-            </div>
-            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <nav id="navMenu">
-                <ul>
-                    <li><a href="#about" class="nav-link">Votre Coach</a></li>
-                    <li><a href="#prestations" class="nav-link">Prestations</a></li>
-                    <li><a href="#avis" class="nav-link">Avis Google</a></li>
-                    <li><a href="#tarifs" class="nav-link">Tarifs</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="Thomas Evrat, coach sportif à domicile — accueil"><img src="img/logo-evrat-thomas.png" alt="Evrat Thomas — Coach sportif à domicile" width="640" height="191"></a>
+    <nav class="nav" id="nav" aria-label="Navigation principale"><a href="votre-coach.html">Votre coach</a><a href="prestations.html">Prestations</a><a href="tarifs.html">Tarifs</a><a href="index.html#avis">Avis Google</a><a href="conseils.html">Conseils</a><a href="contact.html">Contact</a></nav>
+    <a class="btn btn-sm hdr-cta" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener" data-pop>Bilan offert</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
+<main id="contenu">
 
-    <script>
-        // Menu burger toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navMenu = document.getElementById('navMenu');
-        const navLinks = document.querySelectorAll('.nav-link');
 
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <p class="eyebrow">Brignais · Sud-Ouest lyonnais · À domicile</p>
+      <h1 class="display xl">Thomas Evrat <span>coach sportif à domicile.</span></h1>
+      <p class="hero-sub">Coach Sportif à Domicile | Sport Santé & Bien-être</p>
+      <p class="hero-lead">Depuis 2017, j'accompagne des femmes et des hommes dans tout le sud-ouest lyonnais à reprendre le sport <strong>directement chez eux</strong> avec une approche tournée vers la santé, le bien-être et des résultats durables.</p>
+      <div class="actions"><a class="btn" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener">Réserver votre bilan de forme</a><a class="btn btn-ghost" href="tel:+33627142453">06 27 14 24 53</a></div>
+      <p class="rating"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span> 5/5 · Avis Google</p>
+    </div>
+    <figure class="hero-img">
+      <picture><source srcset="img/thomas-evrat-coach-sportif-domicile.webp" type="image/webp"><img src="img/thomas-evrat-coach-sportif-domicile.jpg" alt="Thomas Evrat, coach sportif à domicile à Brignais et dans le sud-ouest lyonnais" width="851" height="1278" fetchpriority="high"></picture>
+    </figure>
+  </div>
+  <div class="wrap"><ul class="kpis">
+    <li><b>2017</b><span>Coach depuis</span></li>
+    <li><b>5/5</b><span>Avis Google</span></li>
+    <li><b>−50%</b><span>Crédit d'impôt immédiat</span></li>
+    <li><b>15+</b><span>Communes desservies</span></li>
+  </ul></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Coaching à domicile</span><i>●</i><span>Sport santé & bien-être</span><i>●</i><span>Bilan de forme gratuit</span><i>●</i><span>−50% crédit d'impôt immédiat</span><i>●</i><span>Brignais & sud-ouest lyonnais</span><i>●</i><span>Plan nutritionnel inclus</span><i>●</i><span>Coaching à domicile</span><i>●</i><span>Sport santé & bien-être</span><i>●</i><span>Bilan de forme gratuit</span><i>●</i><span>−50% crédit d'impôt immédiat</span><i>●</i><span>Brignais & sud-ouest lyonnais</span><i>●</i><span>Plan nutritionnel inclus</span><i>●</i><span>Coaching à domicile</span><i>●</i><span>Sport santé & bien-être</span><i>●</i><span>Bilan de forme gratuit</span><i>●</i><span>−50% crédit d'impôt immédiat</span><i>●</i><span>Brignais & sud-ouest lyonnais</span><i>●</i><span>Plan nutritionnel inclus</span><i>●</i></div></div>
+</section>
 
-        // Smooth scroll vers les sections et fermer le menu
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                
-                if (targetSection) {
-                    targetSection.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-                
-                // Fermer le menu mobile
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
+<section class="section reveal" id="decouvrir" aria-labelledby="dec-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Découvrir</p>
+      <h2 class="display" id="dec-t">Tout pour reprendre le sport <span>chez vous</span></h2>
+    </div>
+    <div class="doors">
+      <a class="door big" href="votre-coach.html">
+        <picture><source srcset="img/thomas-evrat-portrait.webp" type="image/webp"><img src="img/thomas-evrat-portrait.jpg" alt="Thomas Evrat, coach sportif à domicile" width="1086" height="1096" loading="lazy"></picture>
+        <span class="door-txt"><span class="door-k">Votre coach</span><b>Une passion <i>devenue profession</i></b><span class="door-l">Mon approche et la méthode en 4 étapes <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="door" href="prestations.html">
+        <picture><source srcset="img/coaching-trx-a-domicile.webp" type="image/webp"><img src="img/coaching-trx-a-domicile.jpg" alt="Séance de TRX à domicile" width="1344" height="896" loading="lazy"></picture>
+        <span class="door-txt"><span class="door-k">Prestations</span><b>8 façons de <i>vous entraîner</i></b><span class="door-l">Renforcement, Pilates, perte de poids… <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="door" href="tarifs.html">
+        <picture><source srcset="img/coaching-velo-domicile-brignais.webp" type="image/webp"><img src="img/coaching-velo-domicile-brignais.jpg" alt="Séance de cardio à domicile" width="1022" height="1022" loading="lazy"></picture>
+        <span class="door-txt"><span class="door-k">Tarifs</span><b>Dès 39€ <i>la séance</i></b><span class="door-l">−50% de crédit d'impôt immédiat <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="door" href="conseils.html">
+        <picture><source srcset="img/renforcement-musculaire-elastique.webp" type="image/webp"><img src="img/renforcement-musculaire-elastique.jpg" alt="Exercice avec élastique" width="1083" height="1096" loading="lazy"></picture>
+        <span class="door-txt"><span class="door-k">Conseils</span><b>Le <i>blog</i></b><span class="door-l">Reprise, mal de dos, perte de poids <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="door" href="contact.html">
+        <picture><source srcset="img/seance-coaching-client.webp" type="image/webp"><img src="img/seance-coaching-client.jpg" alt="Fin de séance avec un client" width="1092" height="1096" loading="lazy"></picture>
+        <span class="door-txt"><span class="door-k">Contact</span><b>Bilan <i>gratuit</i></b><span class="door-l">Brignais & sud-ouest lyonnais <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+    </div>
+  </div>
+</section>
 
-        // Fermer le menu si clic en dehors
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('header')) {
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
-        });
-    </script>
+<section class="section reveal" id="parcours" aria-labelledby="parcours-t">
+  <div class="wrap">
+    <div class="sec-head row">
+      <div><p class="eyebrow">La méthode</p><h2 class="display" id="parcours-t">Votre parcours <span>en 4 étapes</span></h2></div>
+      <a class="more-link" href="votre-coach.html#parcours">Le détail de la méthode <svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <ol class="steps"><li class="step"><span class="step-n">01</span><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><h3>Bilan Initial Complet</h3><p>Vos besoins, vos objectifs, vos contraintes.</p></li><li class="step"><span class="step-n">02</span><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></span><h3>Programme Personnalisé</h3><p>100% sur-mesure, adapté à votre morphologie.</p></li><li class="step"><span class="step-n">03</span><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><h3>Séances de Coaching</h3><p>Chez vous, avec un suivi rigoureux.</p></li><li class="step"><span class="step-n">04</span><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Suivi Sportif & Nutritionnel</h3><p>Plan nutritionnel et WhatsApp entre les séances.</p></li></ol>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content" style="display: flex; align-items: center; gap: 3rem; max-width: 1200px;">
-            <!-- Photo à gauche -->
-            <div style="flex-shrink: 0; width: 300px;">
-                <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);">
-                    <svg width="300" height="400" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="100%" height="100%" fill="#1a1a1a"/>
-                        <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="16">Votre photo ici</text>
-                    </svg>
-                </div>
-            </div>
-            
-            <!-- Texte à droite -->
-            <div style="flex: 1; text-align: left;">
-                <h1>Thomas Evrat</h1>
-                <h2>Coach Sportif à Domicile | Sport Santé & Bien-être</h2>
-                <p>Depuis 2017, j'accompagne des femmes et des hommes dans tout le sud-ouest lyonnais à reprendre le sport <strong>directement chez eux</strong> avec une approche tournée vers la santé, le bien-être et des résultats durables.</p>
-                
-                <a href="https://calendly.com/thomas-evrat-coach/30min" class="cta-button" target="_blank">Réserver votre bilan de forme</a>
-            </div>
-        </div>
-    </section>
+<section class="section reveal" id="pourquoi" aria-labelledby="pq-t">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">À domicile</p><h2 class="display" id="pq-t">Pourquoi le coaching <span>à domicile ?</span></h2></div>
+    <ul class="why"><li><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><h3>Confort</h3><p>Entraînez-vous chez vous, sans perte de temps dans les transports</p></li><li><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><h3>Personnalisé</h3><p>Programme 100% adapté à vos objectifs et votre niveau</p></li><li><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Flexible</h3><p>Horaires adaptés à votre emploi du temps</p></li><li><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9"/></svg></span><h3>Économique</h3><p>50% de réduction immédiate grâce à l'avance du crédit d'impôt</p></li></ul>
+  </div>
+</section>
 
-    <!-- Étapes du parcours -->
-    <section id="parcours" style="background: #fff; padding: 5rem 2rem;">
-        <div class="container">
-            <h2 class="section-title" style="color: #000;">Votre Parcours en 4 Étapes</h2>
-            <p class="section-subtitle" style="color: #666;">Un accompagnement structuré pour des résultats garantis</p>
-            
-            <div class="etapes-container">
-                <div class="etape-card">
-                    <div class="etape-number">01</div>
-                    <div class="etape-icon">📋</div>
-                    <h3>Bilan Initial Complet</h3>
-                    <p>Analyse morpho-anatomique, discussion approfondie et questionnaire détaillé pour identifier précisément vos besoins, vos objectifs et vos contraintes.</p>
-                </div>
+<section class="section reveal" id="avis" aria-label="Avis Google">
+  <div class="wrap">
+    <figure class="avis-line">
+      <p class="stars-big"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><span>5/5 · Avis Google</span></p>
+      <blockquote>« Thomas est le coach qui m'a permis de perdre 16kg. À plus de 50 ans, je pensais que cela serait difficile et pourtant c'est une réussite. »</blockquote>
+      <figcaption>Pierre, client coaching à domicile · <a href="votre-coach.html#avis">Lire l'avis complet</a></figcaption>
+    </figure>
+  </div>
+</section>
 
-                <div class="etape-card">
-                    <div class="etape-number">02</div>
-                    <div class="etape-icon">🎯</div>
-                    <h3>Programme Personnalisé</h3>
-                    <p>Création d'un programme d'entraînement 100% sur-mesure adapté à votre morphologie, votre niveau et vos objectifs spécifiques.</p>
-                </div>
+<section class="section reveal" id="zones" aria-labelledby="zones-t">
+  <div class="wrap zone-line">
+    <p class="eyebrow">Zones d'intervention</p>
+    <h2 class="display sm" id="zones-t">Brignais, Chaponost, Saint-Genis-Laval, Oullins… <span>je me déplace chez vous</span></h2>
+    <ul class="tags"><li><a href="coach-sportif-domicile-brignais.html">Brignais</a></li><li><a href="coach-sportif-domicile-chaponost.html">Chaponost</a></li><li><a href="coach-sportif-domicile-saint-genis-laval.html">Saint-Genis-Laval</a></li><li><a href="coach-sportif-domicile-oullins.html">Oullins</a></li><li><a href="coach-sportif-domicile-sainte-foy-les-lyon.html">Sainte-Foy-lès-Lyon</a></li><li><a href="coach-sportif-domicile-francheville.html">Francheville</a></li><li class="more"><a href="contact.html#zones">+ autres communes</a></li></ul>
+  </div>
+</section>
 
-                <div class="etape-card">
-                    <div class="etape-number">03</div>
-                    <div class="etape-icon">💪</div>
-                    <h3>Séances de Coaching</h3>
-                    <p>Entraînements personnalisés à votre domicile avec un suivi rigoureux de votre progression et des ajustements réguliers du programme.</p>
-                </div>
 
-                <div class="etape-card">
-                    <div class="etape-number">04</div>
-                    <div class="etape-icon">📊</div>
-                    <h3>Suivi Sportif & Nutritionnel</h3>
-                    <p>Accompagnement complet avec plan nutritionnel personnalisé, suivi de vos résultats et disponibilité par WhatsApp pour vos questions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="cta-band" aria-labelledby="cta-t">
+  <div class="wrap">
+    <p class="eyebrow">Bilan de forme · Gratuit</p>
+    <h2 class="display" id="cta-t">Prêt à commencer <span>votre transformation ?</span></h2>
+    <p class="lead">Réservez votre bilan de forme personnalisé gratuit. Vous pourrez ensuite démarrer votre première séance directement chez vous.</p>
+    <div class="actions"><a class="btn" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener">Réserver votre bilan de forme</a><a class="btn btn-ghost" href="tel:+33627142453">06 27 14 24 53</a></div>
+  </div>
+</section>
 
-    <!-- Votre Coach -->
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">Votre Coach</h2>
-            <p class="section-subtitle">Une passion devenue profession</p>
-            
-            <div class="about-content">
-                <div class="about-text">
-                    <div style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.15) 0%, rgba(230, 57, 70, 0.05) 100%); border-left: 3px solid #e63946; padding: 1rem 1.5rem; border-radius: 8px; margin-bottom: 2rem; display: inline-block;">
-                        <h3 style="margin: 0; font-size: 1.5rem;">Coaching sportif à domicile</h3>
-                    </div>
-                    
-                    <p><strong>Mon objectif :</strong> vous faire bouger mieux, vous sentir mieux dans votre corps, retrouver de l'énergie, diminuer les douleurs et reprendre confiance, <strong>sans pression et sans vous dégoûter du sport</strong>.</p>
-                    
-                    <p>Grâce à mon accompagnement personnalisé <strong>à votre domicile</strong>, je vous aide à <strong>progresser à votre rythme</strong> avec des séances <strong>adaptées, ludiques et motivantes</strong>. Et surtout, avec une méthode qui a permis à de nombreuses personnes de se transformer durablement.</p>
-                    
-                    <p>Je suis <strong>spécialisé dans le sport santé et bien-être</strong>, avec une approche qui respecte votre corps et vos objectifs. J'ai fondé <strong>NATIF BODY</strong>, club de référence du coaching dans l'ouest lyonnais, et <strong>je propose en activité principale mes services de coaching personnalisé exclusivement à domicile</strong>.</p>
-                    
-                    <p style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.15) 0%, rgba(230, 57, 70, 0.05) 100%); border-left: 3px solid #e63946; padding: 1rem 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
-                        <strong style="color: #e63946;">💰 Avantage fiscal :</strong> Bénéficiez de <strong>50% de réduction d'impôt immédiate</strong> grâce au service à la personne. Vous ne payez que la moitié du prix affiché !
-                    </p>
-
-                    <ul class="about-highlights">
-                        <li>Coach depuis 2017</li>
-                        <li>Diplômé BPJEPS</li>
-                        <li>Certifié Pilates</li>
-                        <li>Coaching à domicile</li>
-                        <li>Sport santé & bien-être</li>
-                        <li>Sud-Ouest Lyonnais</li>
-                    </ul>
-                </div>
-                
-                <div class="about-photos">
-                    <div class="about-photo-item about-photo-large">
-                        <svg width="100%" height="400" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#1a1a1a"/>
-                            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="20">Photo coaching 1</text>
-                        </svg>
-                    </div>
-                    <div class="about-photo-item">
-                        <svg width="100%" height="250" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#1a1a1a"/>
-                            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="16">Photo coaching 2</text>
-                        </svg>
-                    </div>
-                    <div class="about-photo-item">
-                        <svg width="100%" height="250" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#1a1a1a"/>
-                            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="16">Photo coaching 3</text>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Prestations -->
-    <section id="prestations">
-        <div class="container">
-            <h2 class="section-title">Mes Prestations à Domicile</h2>
-            <p class="section-subtitle">Un accompagnement sur-mesure directement chez vous</p>
-            <div class="prestations-grid">
-                <div class="prestation-card">
-                    <div class="prestation-icon">💪</div>
-                    <h3>Renforcement Musculaire</h3>
-                    <p>Développez votre force et sculptez votre silhouette avec des programmes de musculation adaptés. Utilisation de charges libres, haltères, TRX, gilets lestés et matériel varié pour un travail complet et efficace.</p>
-                </div>
-                <div class="prestation-card">
-                    <div class="prestation-icon">❤️</div>
-                    <h3>Sport Santé & Bien-être</h3>
-                    <p>Ma spécialité : reprenez une activité physique en douceur avec un accompagnement bienveillant. Amélioration de votre condition physique globale, réduction du stress et renforcement de votre système immunitaire.</p>
-                </div>
-                <div class="prestation-card">
-                    <div class="prestation-icon">🔥</div>
-                    <h3>Perte de Poids & Minceur</h3>
-                    <p>Atteignez vos objectifs avec un programme complet alliant entraînement cardiovasculaire, renforcement musculaire et plan nutritionnel personnalisé pour des résultats durables et sains.</p>
-                </div>
-                <div class="prestation-card">
-                    <div class="prestation-icon">🏃</div>
-                    <h3>Préparation Physique</h3>
-                    <p>Préparez-vous pour une compétition, un événement sportif ou un défi personnel avec des séances ciblées. Travail de l'explosivité, de l'endurance et de la résistance selon vos besoins spécifiques.</p>
-                </div>
-                <div class="prestation-card">
-                    <div class="prestation-icon">🧘</div>
-                    <h3>Stretching, Pilates & Mobilité</h3>
-                    <p>Améliorez votre souplesse, votre posture et renforcez vos muscles profonds. Techniques douces et efficaces pour prévenir les blessures et soulager les tensions du quotidien. Certifié Pilates.</p>
-                </div>
-                <div class="prestation-card">
-                    <div class="prestation-icon">🎯</div>
-                    <h3>Rééquilibrage Postural</h3>
-                    <p>Corrigez vos déséquilibres musculaires et posturaux suite à une blessure ou à de mauvaises habitudes. Travail proprioceptif et renforcement ciblé pour retrouver une posture optimale et réduire les douleurs.</p>
-                </div>
-                <div class="prestation-card">
-                    <div class="prestation-icon">⚡</div>
-                    <h3>Cross Training & HIIT</h3>
-                    <p>Séances haute intensité mêlant cardio, force et endurance. Idéal pour brûler un maximum de calories, améliorer vos performances et repousser vos limites dans une approche functional training.</p>
-                </div>
-                <div class="prestation-card">
-                    <div class="prestation-icon">🍎</div>
-                    <h3>Coaching Nutritionnel</h3>
-                    <p>Accompagnement nutritionnel complet pour optimiser vos résultats. Plan alimentaire personnalisé, conseils adaptés à votre mode de vie et suivi régulier pour une transformation globale et durable.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Zones d'intervention -->
-    <section id="zones">
-        <div class="container">
-            <h2 class="section-title">Zones d'Intervention à Domicile</h2>
-            <p class="section-subtitle">Je me déplace chez vous dans tout le sud-ouest lyonnais</p>
-            <div class="zones-content">
-                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Coaching sportif à domicile dans toutes les communes autour de Brignais</p>
-                <div class="zones-list">
-                    <span class="zone-tag">Brignais</span>
-                    <span class="zone-tag">Saint-Genis-Laval</span>
-                    <span class="zone-tag">Chaponost</span>
-                    <span class="zone-tag">Irigny</span>
-                    <span class="zone-tag">Sainte-Foy-lès-Lyon</span>
-                    <span class="zone-tag">Tassin-la-Demi-Lune</span>
-                    <span class="zone-tag">Vourles</span>
-                    <span class="zone-tag">Mornant</span>
-                    <span class="zone-tag">Francheville</span>
-                    <span class="zone-tag">Oullins</span>
-                    <span class="zone-tag">Pierre-Bénite</span>
-                    <span class="zone-tag">Vernaison</span>
-                    <span class="zone-tag">Grigny</span>
-                    <span class="zone-tag">Montagny</span>
-                    <span class="zone-tag">Taluyers</span>
-                    <span class="zone-tag" style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.5), rgba(255, 107, 107, 0.5)); border: 2px dashed #e63946;">+ autres communes...</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Avantages -->
-    <section id="avantages">
-        <div class="container">
-            <h2 class="section-title">Pourquoi Choisir le Coaching à Domicile ?</h2>
-            <div class="avantages-grid">
-                <div class="avantage-card">
-                    <div style="font-size: 3rem;">🏠</div>
-                    <h3>Confort</h3>
-                    <p>Entraînez-vous chez vous, sans perte de temps dans les transports</p>
-                </div>
-                <div class="avantage-card">
-                    <div style="font-size: 3rem;">👤</div>
-                    <h3>Personnalisé</h3>
-                    <p>Programme 100% adapté à vos objectifs et votre niveau</p>
-                </div>
-                <div class="avantage-card">
-                    <div style="font-size: 3rem;">⏰</div>
-                    <h3>Flexible</h3>
-                    <p>Horaires adaptés à votre emploi du temps</p>
-                </div>
-                <div class="avantage-card">
-                    <div style="font-size: 3rem;">💰</div>
-                    <h3>Économique</h3>
-                    <p>50% de réduction immédiate grâce à l'avance du crédit d'impôt</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Avis Google -->
-    <section id="avis" style="background: linear-gradient(135deg, #1a1a1a 0%, #000 100%); padding: 5rem 2rem;">
-        <div class="container">
-            <h2 class="section-title" style="color: #fff;">Avis Google</h2>
-            <p class="section-subtitle" style="color: #999;">⭐⭐⭐⭐⭐ 5/5 étoiles</p>
-            
-            <div style="max-width: 900px; margin: 3rem auto; background: rgba(230, 57, 70, 0.05); border: 2px solid rgba(230, 57, 70, 0.3); border-radius: 20px; padding: 3rem; position: relative;">
-                <!-- Badge Google -->
-                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); background: #fff; padding: 0.8rem 2rem; border-radius: 50px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 1rem;">
-                    <svg width="24" height="24" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
-                    <div style="display: flex; gap: 0.3rem;">
-                        <span style="color: #FBBC04; font-size: 1.5rem;">★</span>
-                        <span style="color: #FBBC04; font-size: 1.5rem;">★</span>
-                        <span style="color: #FBBC04; font-size: 1.5rem;">★</span>
-                        <span style="color: #FBBC04; font-size: 1.5rem;">★</span>
-                        <span style="color: #FBBC04; font-size: 1.5rem;">★</span>
-                    </div>
-                </div>
-
-                <!-- Citation -->
-                <div style="margin-top: 2rem;">
-                    <svg style="width: 50px; height: 50px; opacity: 0.3; margin-bottom: 1rem;" viewBox="0 0 24 24" fill="#e63946">
-                        <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
-                    </svg>
-                    
-                    <p style="font-size: 1.15rem; line-height: 1.9; color: #fff; margin-bottom: 2rem; font-style: italic;">
-                        "Thomas est le coach qui m'a permis de <strong style="color: #e63946;">perdre 16kg</strong>. À plus de 50 ans, je pensais que cela serait difficile et pourtant c'est une réussite. 
-                        Mais j'ai gagné bien plus que ça : <strong>un corps musclé, une énergie retrouvée et une vraie confiance en moi</strong>.
-                        <br><br>
-                        <strong style="color: #e63946;">Thomas m'a aidé à devenir la meilleure version de moi-même.</strong> Je recommande Thomas Evrat pour son accompagnement sur le plan sportif et nutritionnel."
-                    </p>
-                    
-                    <div style="display: flex; align-items: center; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(230, 57, 70, 0.3);">
-                        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #e63946, #ff6b6b); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 900; color: #fff;">
-                            P
-                        </div>
-                        <div>
-                            <p style="font-weight: 700; font-size: 1.2rem; color: #e63946; margin: 0;">Pierre</p>
-                            <p style="color: #999; margin: 0; font-size: 0.95rem;">Client coaching à domicile</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tarifs -->
-    <section id="tarifs">
-        <div class="container">
-            <h2 class="section-title">Tarifs</h2>
-            <p class="section-subtitle">Transparence et simplicité avec l'avance immédiate du crédit d'impôt</p>
-            
-            <div class="credit-impot" style="margin-bottom: 4rem; display: flex; align-items: center; gap: 3rem; text-align: left;">
-                <div style="flex: 1;">
-                    <h3>🎁 Avance Immédiate du Crédit d'Impôt</h3>
-                    <p>Grâce au service à la personne, vous bénéficiez de 50% de réduction immédiate. Vous êtes prélevé directement du prix final, sans attendre votre déclaration d'impôts !</p>
-                </div>
-                <div style="min-width: 150px; text-align: center;">
-                    <svg width="150" height="150" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="100%" height="100%" fill="#1a1a1a" rx="10"/>
-                        <text x="50%" y="40%" text-anchor="middle" font-size="12" fill="#666">Logo</text>
-                        <text x="50%" y="55%" text-anchor="middle" font-size="12" fill="#666">Service à la</text>
-                        <text x="50%" y="70%" text-anchor="middle" font-size="12" fill="#666">Personne</text>
-                    </svg>
-                </div>
-            </div>
-
-            <div class="tarifs-grid">
-                <div class="tarif-card">
-                    <h3>Séance Individuelle</h3>
-                    <div class="price-container">
-                        <div class="price-original">78€</div>
-                        <div class="price">39€</div>
-                    </div>
-                    <p class="price-detail">Prix direct avec avance immédiate</p>
-                    <ul class="tarif-features">
-                        <li>1 séance d'1h à votre domicile</li>
-                        <li>Programme personnalisé adapté</li>
-                        <li>Plan nutritionnel inclus</li>
-                        <li>Suivi WhatsApp personnalisé</li>
-                        <li>Matériel fourni et varié</li>
-                        <li>Tous niveaux acceptés</li>
-                        <li>Flexibilité des horaires</li>
-                        <li>Coaching bienveillant</li>
-                    </ul>
-                    <a href="https://calendly.com/thomas-evrat-coach/30min" class="cta-button" target="_blank" style="background: #000; color: #fff; padding: 1rem 2rem; font-size: 1rem;">Réserver votre bilan</a>
-                </div>
-
-                <div class="tarif-card">
-                    <h3>Séance en Couple</h3>
-                    <div class="price-container">
-                        <div class="price-original">98€</div>
-                        <div class="price">49€</div>
-                    </div>
-                    <p class="price-detail">Prix direct avec avance immédiate</p>
-                    <ul class="tarif-features">
-                        <li>1 séance d'1h pour 2 personnes</li>
-                        <li>Programmes adaptés à chacun</li>
-                        <li>Plan nutritionnel pour 2</li>
-                        <li>Suivi WhatsApp personnalisé</li>
-                        <li>Motivation partagée</li>
-                        <li>Matériel fourni et varié</li>
-                        <li>Économique et convivial</li>
-                        <li>Renforce la complicité</li>
-                    </ul>
-                    <a href="https://calendly.com/thomas-evrat-coach/30min" class="cta-button" target="_blank" style="background: #000; color: #fff; padding: 1rem 2rem; font-size: 1rem;">Réserver votre bilan</a>
-                </div>
-
-                <div class="tarif-card popular">
-                    <span class="popular-badge">MEILLEUR RAPPORT</span>
-                    <h3>Abonnement Mensuel</h3>
-                    <div class="price-container">
-                        <div class="price-original">600€</div>
-                        <div class="price" style="font-size: 3.5rem;">300€</div>
-                    </div>
-                    <p class="price-detail">8 à 10 séances par mois</p>
-                    <ul class="tarif-features">
-                        <li>8 à 10 séances/mois à domicile</li>
-                        <li>Engagement 6 mois minimum</li>
-                        <li>Suivi personnalisé régulier</li>
-                        <li>Plan nutritionnel complet</li>
-                        <li>Contact WhatsApp illimité</li>
-                        <li>Ajustements du programme</li>
-                        <li>Résultats garantis</li>
-                        <li>Matériel fourni et varié</li>
-                    </ul>
-                    <a href="https://calendly.com/thomas-evrat-coach/30min" class="cta-button" target="_blank" style="background: #e63946; color: #fff; padding: 1rem 2rem; font-size: 1rem;">Réserver votre bilan</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Contact</h2>
-            <p class="section-subtitle">Prêt à commencer votre transformation ?</p>
-            
-            <div style="max-width: 800px; margin: 0 auto;">
-                <h3 style="margin-bottom: 2rem; text-align: center; color: #fff; font-size: 2rem;">Réservez votre bilan de forme gratuit</h3>
-                <p style="font-size: 1.1rem; margin-bottom: 2rem; line-height: 1.8; color: #ccc; text-align: center;">
-                    Réservez votre rendez-vous en ligne pour effectuer votre <strong style="color: #e63946;">bilan de forme personnalisé gratuit</strong>. 
-                    Cet entretien me permettra de comprendre vos objectifs, d'analyser votre situation et d'établir ensemble votre programme de coaching à domicile. 
-                    Vous pourrez ensuite démarrer votre première séance directement chez vous.
-                </p>
-                
-                <div style="text-align: center; margin-bottom: 3rem;">
-                    <a href="https://calendly.com/thomas-evrat-coach/30min" class="cta-button" target="_blank">Réserver votre bilan de forme</a>
-                </div>
-                
-                <div style="padding: 3rem; background: rgba(230, 57, 70, 0.1); border: 1px solid rgba(230, 57, 70, 0.3); border-radius: 15px;">
-                    <h4 style="margin-bottom: 2rem; color: #e63946; text-align: center; font-size: 1.5rem;">Ou contactez-moi directement</h4>
-                    
-                    <div style="margin-bottom: 2rem;">
-                        <p style="color: #ccc; margin-bottom: 1.5rem; text-align: center; line-height: 1.8;">
-                            Envie d'échanger avant de réserver ? Envoyez-moi un email ou appelez-moi avec vos disponibilités et vos objectifs, je vous répondrai rapidement !
-                        </p>
-                        <div style="text-align: center; margin-bottom: 1rem;">
-                            <a href="mailto:thomas@evrat-coach.fr?subject=Demande de bilan de forme personnalisé" style="display: inline-block; background: #e63946; color: #fff; padding: 1rem 2.5rem; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 1.1rem;">Envoyer un email</a>
-                        </div>
-                    </div>
-                    
-                    <div style="border-top: 1px solid rgba(230, 57, 70, 0.2); padding-top: 2rem; margin-top: 2rem;">
-                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; text-align: center;">
-                            <div>
-                                <p style="color: #e63946; font-weight: 700; margin-bottom: 1rem; font-size: 1.2rem;">📱 Contact</p>
-                                <a href="tel:0627142453" style="color: #fff; text-decoration: none; font-size: 1.1rem; display: block; line-height: 1.5;">06 27 14 24 53</a>
-                                <a href="mailto:thomas@evrat-coach.fr" style="color: #ccc; text-decoration: none; font-size: 1rem; display: block; line-height: 1.5;">thomas@evrat-coach.fr</a>
-                            </div>
-                            <div>
-                                <p style="color: #e63946; font-weight: 700; margin-bottom: 1rem; font-size: 1.2rem;">📍 Adresse</p>
-                                <p style="color: #ccc; margin: 0; font-size: 1.05rem; line-height: 1.5;">2 rue des vents du sud<br>69530 Brignais</p>
-                            </div>
-                            <div>
-                                <p style="color: #e63946; font-weight: 700; margin-bottom: 1rem; font-size: 1.2rem;">🌍 Intervention</p>
-                                <p style="color: #ccc; margin: 0; font-size: 1.05rem; line-height: 1.5;">Sud-Ouest Lyonnais - À domicile</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <!-- Section Galerie Photos -->
-            <div class="footer-gallery">
-                <h3 style="margin-bottom: 2rem; font-size: 2rem; color: #fff;">Transformations & Entraînements</h3>
-                <div class="gallery-grid">
-                    <div class="gallery-item">
-                        <svg width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#333"/>
-                            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="16">Photo 1</text>
-                        </svg>
-                    </div>
-                    <div class="gallery-item">
-                        <svg width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#333"/>
-                            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="16">Photo 2</text>
-                        </svg>
-                    </div>
-                    <div class="gallery-item">
-                        <svg width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#333"/>
-                            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="16">Photo 3</text>
-                        </svg>
-                    </div>
-                    <div class="gallery-item">
-                        <svg width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="100%" height="100%" fill="#333"/>
-                            <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#666" font-size="16">Photo 4</text>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Séparateur -->
-            <div style="height: 2px; background: linear-gradient(90deg, transparent, #e63946, transparent); margin: 4rem 0;"></div>
-
-            <!-- Informations Footer -->
-            <div class="footer-info-grid">
-                <div class="footer-section">
-                    <h4>Navigation</h4>
-                    <div class="footer-links-vertical">
-                        <a href="#about">Votre Coach</a>
-                        <a href="#prestations">Prestations</a>
-                        <a href="#avis">Avis Google</a>
-                        <a href="#tarifs">Tarifs</a>
-                        <a href="#contact">Contact</a>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Contact</h4>
-                    <p>📧 <a href="mailto:thomas@evrat-coach.fr" style="color: #fff;">thomas@evrat-coach.fr</a></p>
-                    <p>📱 <a href="tel:0627142453" style="color: #fff;">06 27 14 24 53</a></p>
-                    <p>📍 2 rue des vents du sud, Brignais</p>
-                    <p>🌍 Sud-Ouest Lyonnais</p>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Informations Légales</h4>
-                    <p><strong>SIRET :</strong> 833 753 098 00023</p>
-                    <p><strong>SAP :</strong> SAP833753098</p>
-                </div>
-
-                <div class="footer-section">
-                    <h4>Réseaux Sociaux</h4>
-                    <div style="display: flex; gap: 1.5rem; margin-top: 1rem; align-items: center;">
-                        <a href="https://www.linkedin.com/in/thomas-evrat-b39113b1/" target="_blank" style="display: inline-block; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.instagram.com/natif_body/" target="_blank" style="display: inline-block; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                            </svg>
-                        </a>
-                        <a href="https://www.facebook.com/BodyNatif" target="_blank" style="display: inline-block; transition: opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Copyright -->
-            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #333;">
-                <p style="color: #999; font-size: 0.9rem;">
-                    &copy; 2026 Thomas Evrat - Coach Sportif à Domicile | Tous droits réservés
-                </p>
-            </div>
-        </div>
-    </footer>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div class="ftr-brand">
+      <img src="img/logo-evrat-thomas.png" alt="Evrat Thomas — Coach sportif à domicile" width="640" height="191" loading="lazy">
+      <p>Coach sportif à domicile · Sport santé & bien-être · Sud-Ouest lyonnais, depuis 2017.</p>
+      <div class="soc"><a href="https://www.linkedin.com/in/thomas-evrat-b39113b1/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1zm1.8 13.1H3.6V9h3.5v11.5z"/></svg></a><a href="https://www.instagram.com/natif_body/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.5a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></a><a href="https://www.facebook.com/BodyNatif" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23 24 18.1 24 12.1z"/></svg></a></div>
+    </div>
+    <div><p class="ftr-t">Navigation</p><p class="ftr-links"><a href="index.html">Accueil</a><a href="votre-coach.html">Votre coach</a><a href="prestations.html">Prestations</a><a href="tarifs.html">Tarifs</a><a href="index.html#avis">Avis Google</a><a href="conseils.html">Conseils</a><a href="contact.html">Contact</a></p></div>
+    <div><p class="ftr-t">Coach à domicile</p><p class="ftr-links"><a href="coach-sportif-domicile-brignais.html">Brignais</a><a href="coach-sportif-domicile-chaponost.html">Chaponost</a><a href="coach-sportif-domicile-saint-genis-laval.html">Saint-Genis-Laval</a><a href="coach-sportif-domicile-oullins.html">Oullins</a><a href="coach-sportif-domicile-sainte-foy-les-lyon.html">Sainte-Foy-lès-Lyon</a><a href="coach-sportif-domicile-francheville.html">Francheville</a></p></div>
+    <div><p class="ftr-t">Contact</p><p class="ftr-links"><a href="tel:+33627142453">06 27 14 24 53</a><a href="mailto:thomas@evrat-coach.fr">thomas@evrat-coach.fr</a><span>2 rue des vents du sud<br>69530 Brignais</span><span class="muted">Sud-Ouest Lyonnais · À domicile</span></p></div>
+    <div><p class="ftr-t">Informations légales</p><p class="ftr-links"><span>SIRET : 833 753 098 00023</span><span>SAP : SAP833753098</span><a href="mentions-legales.html">Mentions légales</a></p></div>
+  </div>
+  <div class="wrap ftr-bot"><span>© 2026 Thomas Evrat — Coach sportif à domicile · Tous droits réservés</span><a href="https://natif-body.fr/" target="_blank" rel="noopener">Natif Body, le club</a></div>
+</footer>
+<a class="float-cta" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Réserver mon bilan</span></a>
+<dialog class="pop" id="pop" aria-labelledby="pop-t">
+  <div class="pop-in">
+    <figure class="pop-img"><picture><source srcset="img/coaching-velo-domicile-brignais.webp" type="image/webp"><img src="img/coaching-velo-domicile-brignais.jpg" alt="Séance de coaching cardio à domicile avec Thomas Evrat" width="1022" height="1022" loading="lazy"></picture></figure>
+    <div class="pop-txt">
+      <p class="eyebrow">Bilan de forme · Gratuit</p>
+      <h2 class="display sm" id="pop-t">Votre bilan de forme <span>est offert.</span></h2>
+      <p>30 minutes pour faire connaissance, avant votre première séance chez vous :</p>
+      <ol class="pop-steps">
+        <li><b>Vos objectifs</b><span>Ce que vous voulez changer, vos contraintes.</span></li>
+        <li><b>Votre situation</b><span>Niveau, morphologie, éventuelles douleurs.</span></li>
+        <li><b>Votre programme</b><span>Établi ensemble, à domicile.</span></li>
+      </ol>
+      <div class="pop-act"><a class="btn" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener">Choisir mon créneau</a><a class="more-link" href="https://wa.me/33627142453" target="_blank" rel="noopener">Ou par WhatsApp →</a></div>
+      <p class="pop-note">100% gratuit · Sans engagement · −50% de crédit d'impôt sur les séances</p>
+    </div>
+    <button class="pop-x" type="button" aria-label="Fermer" autofocus>×</button>
+  </div>
+</dialog>
+<div class="mbar" role="group" aria-label="Réserver ou contacter">
+  <a class="mbar-main" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Bilan offert</span></a>
+  <a class="mbar-wa" href="https://wa.me/33627142453" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a>
+  <a class="mbar-tel" href="tel:+33627142453" aria-label="Appeler le 06 27 14 24 53"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
+</div>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
+  n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');b.setAttribute('aria-expanded',false);});});
+  var h=document.querySelector('.hdr');window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>10);},{passive:true});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+  var d=document.getElementById('pop');
+  if(d&&d.showModal){
+    var seen=false;try{seen=sessionStorage.getItem('pop')==='1'}catch(e){}
+    var open=function(){if(seen||d.open)return;seen=true;try{sessionStorage.setItem('pop','1')}catch(e){}d.showModal();};
+    var close=function(){d.classList.add('out');setTimeout(function(){d.classList.remove('out');d.close();},200);};
+    d.querySelector('.pop-x').addEventListener('click',close);
+    d.addEventListener('click',function(e){if(e.target===d)close();});
+    d.addEventListener('cancel',function(e){e.preventDefault();close();});
+    d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setTimeout(close,300);});});
+    if(!seen){
+      var t=setTimeout(open,12000);
+      window.addEventListener('scroll',function s(){if(window.scrollY>(document.body.scrollHeight-innerHeight)*.45){clearTimeout(t);open();window.removeEventListener('scroll',s);}},{passive:true});
+      document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<5)open();});
+    }
+    document.querySelectorAll('[data-pop]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();seen=false;open();});});
+  }
+})();
+</script>
 </body>
 </html>

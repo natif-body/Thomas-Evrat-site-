@@ -50,7 +50,7 @@
       <p class="rating"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span> 5/5 · Avis Google</p>
     </div>
     <figure class="hero-img">
-      <picture><source srcset="img/thomas-evrat-coach-sportif-domicile.webp" type="image/webp"><img src="img/thomas-evrat-coach-sportif-domicile.jpg" alt="Thomas Evrat, coach sportif à domicile à Brignais et dans le sud-ouest lyonnais" width="851" height="1278" fetchpriority="high"></picture>
+      <picture><source media="(max-width:760px)" srcset="img/thomas-evrat-accroupi-mobile.webp" type="image/webp"><source media="(max-width:760px)" srcset="img/thomas-evrat-accroupi-mobile.jpg"><source srcset="img/thomas-evrat-coach-sportif-domicile.webp" type="image/webp"><img fetchpriority="high" src="img/thomas-evrat-coach-sportif-domicile.jpg" alt="Thomas Evrat, coach sportif à domicile à Brignais et dans le sud-ouest lyonnais" width="868" height="1288"></picture>
       <span class="chip c1"><span class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</span><b>5/5</b> avis Google</span>
       <span class="chip c2"><b>−50%</b> crédit d'impôt immédiat</span>
       <span class="chip c3"><i class="dot"></i>Bilan de forme offert</span>
@@ -82,7 +82,7 @@
         <span class="door-txt"><span class="door-k">Prestations</span><b>8 façons de <i>vous entraîner</i></b><span class="door-l">Renforcement, Pilates, perte de poids… <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
       </a>
       <a class="door" href="tarifs.html">
-        <picture><source srcset="img/coaching-velo-domicile-brignais.webp" type="image/webp"><img src="img/coaching-velo-domicile-brignais.jpg" alt="Thomas Evrat coache un client sur vélo à domicile" width="1022" height="1022" loading="lazy"></picture>
+        <picture><source srcset="img/coaching-velo-domicile-recadre.webp" type="image/webp"><img src="img/coaching-velo-domicile-recadre.jpg" alt="Thomas Evrat coache un client sur vélo à domicile" width="890" height="890" loading="lazy"></picture>
         <span class="door-txt"><span class="door-k">Tarifs</span><b>Dès 32€ <i>la séance</i></b><span class="door-l">Abonnement ou à la carte, −50% de crédit d'impôt <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
       </a>
       <a class="door" href="blog.html">
@@ -216,6 +216,7 @@
   <a class="mbar-tel" href="tel:+33627142453" aria-label="Appeler le 06 27 14 24 53"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
 </div>
 <script>
+document.addEventListener('click',function(e){var c=e.target.closest('.cards.full .card');if(c&&window.matchMedia('(max-width:760px)').matches){c.classList.toggle('open');}});
 (function(){var mb=document.querySelector('.mbar'),ha=document.querySelector('.hero .actions,.page-hero .actions');if(!mb||!ha||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){mb.classList.toggle('hide',e[0].isIntersecting)}).observe(ha);})();
 (function(){
   var b=document.querySelector('.burger'),n=document.getElementById('nav');

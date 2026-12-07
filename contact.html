@@ -51,7 +51,7 @@
   <div class="wrap booking">
     <div>
       <h2 class="display sm" id="bilan-t">Votre bilan <span>en 3 temps</span></h2>
-      <p>Réservez votre rendez-vous en ligne pour effectuer votre <strong>bilan de forme personnalisé gratuit</strong>. Cet entretien me permettra de comprendre vos objectifs, d'analyser votre situation et d'établir ensemble votre programme de coaching à domicile. Vous pourrez ensuite démarrer votre première séance directement chez vous.</p>
+      <p class="m-hide">Réservez votre rendez-vous en ligne pour effectuer votre <strong>bilan de forme personnalisé gratuit</strong>. Cet entretien me permettra de comprendre vos objectifs, d'analyser votre situation et d'établir ensemble votre programme de coaching à domicile. Vous pourrez ensuite démarrer votre première séance directement chez vous.</p>
       <ol class="mini-steps">
         <li><b>Vos objectifs</b><span>Ce que vous voulez changer, vos contraintes.</span></li>
         <li><b>Votre situation</b><span>Niveau, morphologie, éventuelles douleurs.</span></li>
@@ -61,7 +61,7 @@
       <div class="actions"><a class="btn" href="https://calendly.com/thomas-evrat-coach/30min" target="_blank" rel="noopener"><span>Réserver votre bilan de forme</span><span class="btn-ar"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
       <div class="contact-box">
         <h3>Ou contactez-moi directement</h3>
-        <p>Envie d'échanger avant de réserver ? Envoyez-moi un email ou appelez-moi avec vos disponibilités et vos objectifs, je vous répondrai rapidement !</p>
+        <p class="m-hide">Envie d'échanger avant de réserver ? Envoyez-moi un email ou appelez-moi avec vos disponibilités et vos objectifs, je vous répondrai rapidement !</p>
         <ul class="coords">
           <li><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><b>Contact</b><a href="tel:+33627142453">06 27 14 24 53</a><a href="mailto:thomas@evrat-coach.fr?subject=Demande%20de%20bilan%20de%20forme%20personnalis%C3%A9">thomas@evrat-coach.fr</a></div></li>
           <li><span class="ibox"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Adresse</b><span>2 rue des vents du sud<br>69530 Brignais</span></div></li>
@@ -139,6 +139,7 @@
   <a class="mbar-tel" href="tel:+33627142453" aria-label="Appeler le 06 27 14 24 53"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></a>
 </div>
 <script>
+document.addEventListener('click',function(e){var c=e.target.closest('.cards.full .card');if(c&&window.matchMedia('(max-width:760px)').matches){c.classList.toggle('open');}});
 (function(){var mb=document.querySelector('.mbar'),ha=document.querySelector('.hero .actions,.page-hero .actions');if(!mb||!ha||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){mb.classList.toggle('hide',e[0].isIntersecting)}).observe(ha);})();
 (function(){
   var b=document.querySelector('.burger'),n=document.getElementById('nav');

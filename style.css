@@ -612,6 +612,6 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
 .acard img[src*="illu-"],.post-img img[src*="illu-"]{object-fit:contain;background:#0E0D0C;object-position:50% 50%}
 .door img[src*="roue-abdos"]{object-position:50% 70%}
 .door img[src*="coaching-fentes"]{object-position:55% 40%}
-.door img[src*="roue-abdos"]{height:68%;object-position:50% 50%}
+.door img[src*="roue-abdos"]{height:68%;object-position:50% 55%}
 .door:has(img[src*="roue-abdos"])::after{background:linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.9) 66%,rgba(10,10,10,.98) 100%)}
 .door img[src*="coaching-fentes"]{object-position:30% 40%}

@@ -142,9 +142,7 @@
     d.addEventListener('cancel',function(e){e.preventDefault();close();});
     d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setTimeout(close,300);});});
     if(!seen){
-      var t=setTimeout(open,12000);
-      window.addEventListener('scroll',function s(){if(window.scrollY>(document.body.scrollHeight-innerHeight)*.45){clearTimeout(t);open();window.removeEventListener('scroll',s);}},{passive:true});
-      document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<5)open();});
+      if(document.readyState==='complete')setTimeout(open,1200);else window.addEventListener('load',function(){setTimeout(open,1200);});
     }
     document.querySelectorAll('[data-pop]').forEach(function(x){x.addEventListener('click',function(e){e.preventDefault();seen=false;open();});});
   }

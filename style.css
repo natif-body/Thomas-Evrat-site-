@@ -998,3 +998,5 @@ a[x-apple-data-detectors],.coords span a,.coords a a,.ftr-links a a,.ftr-links s
 .pop-img picture{display:block;height:100%}
 @media (max-width:760px){.pop-img{aspect-ratio:1070/800}.pop-img img{object-position:50% 40%!important}}
 .coords a br,.ftr-links a br{display:none}.coords a .addr,.ftr-links a .addr{display:block;line-height:1.55;margin:0;padding:0}
+@media (max-width:760px){.pop-x{top:22px;right:22px;z-index:5;width:44px;height:44px;background:rgba(10,10,10,.75)}}
+@media (max-width:760px){.pop,.pop-in{max-height:86vh;max-height:86svh}.pop-x{top:16px;right:16px}}

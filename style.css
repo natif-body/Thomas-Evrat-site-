@@ -1007,3 +1007,27 @@ a[x-apple-data-detectors],.coords span a,.coords a a,.ftr-links a a,.ftr-links s
   .pop-img img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 40%!important}
   .pop-txt{position:relative;z-index:1;background:var(--bg2)}
 }
+@media (max-width:760px){
+  .pop-img{padding-top:50%}
+  .pop-img img{object-position:50% 35%!important}
+  .pop-txt{padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+  .pop-txt .eyebrow{margin-bottom:8px;font-size:9.5px;padding:5px 10px}
+  .pop-txt h2,.pop-txt .display{font-size:23px;line-height:1.08}
+  .pop-txt > p{margin-top:8px;font-size:13.5px;line-height:1.4}
+  .pop-steps{gap:6px;margin:12px 0 14px}
+  .pop-steps li{grid-template-columns:30px 1fr;column-gap:10px;align-items:center}
+  .pop-steps li::before{width:24px;height:24px;font-size:11px;grid-row:auto}
+  .pop-steps b{font-size:14.5px}
+  .pop-steps span{display:none}
+  .pop-act{gap:10px}
+  .pop-act .btn{min-height:50px}
+  .pop-note{display:none}
+}
+@media (max-width:760px){
+  .pop-img{padding-top:58%}
+  .pop-img img{object-position:50% 50%!important}
+  .pop-txt{padding-top:12px}
+  .pop-steps{margin:10px 0 12px}
+  .pop-act{gap:8px}
+  .pop-act .more-link,.pop-act .btn-ghost{min-height:0;padding-top:8px;padding-bottom:8px}
+}

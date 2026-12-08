@@ -986,3 +986,6 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .pop-img picture{display:block;height:100%}
 @media (max-width:760px){.pop-img{height:auto}.pop-img img{height:auto;aspect-ratio:1070/725;object-position:50% 50%}}
+/* iPhone : liens d'adresse/téléphone détectés automatiquement → restent en ligne */
+a[x-apple-data-detectors],.coords span a,.coords a a,.ftr-links a a,.ftr-links span a{display:inline!important;color:inherit!important;text-decoration:none!important;font:inherit!important}
+.addr{white-space:nowrap}

@@ -982,3 +982,4 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
   .booking .chips li{font-size:11.5px;white-space:nowrap}
 }
 @media (max-width:760px){.booking .chips{grid-template-columns:.95fr 1.3fr .95fr}.booking .chips li{gap:4px;padding:9px 6px}}
+.tarifs-hero > div{min-width:0}.tarifs-hero h1{overflow-wrap:break-word}

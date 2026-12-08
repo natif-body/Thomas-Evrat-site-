@@ -997,3 +997,4 @@ a[x-apple-data-detectors],.coords span a,.coords a a,.ftr-links a a,.ftr-links s
 .coords .addr,.ftr-links .addr{display:block}
 .pop-img picture{display:block;height:100%}
 @media (max-width:760px){.pop-img{aspect-ratio:1070/800}.pop-img img{object-position:50% 40%!important}}
+.coords a br,.ftr-links a br{display:none}.coords a .addr,.ftr-links a .addr{display:block;line-height:1.55;margin:0;padding:0}

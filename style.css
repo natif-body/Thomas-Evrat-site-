@@ -989,3 +989,9 @@ html{overflow-x:clip}.page-hero{overflow:hidden;isolation:isolate}
 /* iPhone : liens d'adresse/téléphone détectés automatiquement → restent en ligne */
 a[x-apple-data-detectors],.coords span a,.coords a a,.ftr-links a a,.ftr-links span a{display:inline!important;color:inherit!important;text-decoration:none!important;font:inherit!important}
 .addr{white-space:nowrap}
+.pop-img img{object-position:42% 50%}
+@media (max-width:760px){
+  .pop-img{height:auto!important;min-height:0!important;aspect-ratio:1070/725}
+  .pop-img img{width:100%!important;height:100%!important;aspect-ratio:auto;object-fit:cover;object-position:50% 50%!important}
+}
+.coords .addr,.ftr-links .addr{display:block}

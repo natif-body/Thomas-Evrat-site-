@@ -4,7 +4,7 @@ Prendre le premier sujet non coché, puis le cocher (`[x]` + date + slug) dans l
 Si la liste est épuisée : proposer un nouveau sujet utile aux clients d'un coach sportif à domicile
 (sport santé, perte de poids, dos, seniors, Pilates, motivation, crédit d'impôt…), sans doublon avec les articles existants.
 
-- [ ] Janvier — Bonnes résolutions sportives : comment tenir au-delà de février (motivation, régularité, objectifs réalistes)
+- [x] (2026-12-12, bonnes-resolutions-sportives) Janvier — Bonnes résolutions sportives : comment tenir au-delà de février (motivation, régularité, objectifs réalistes)
 - [ ] Février — Combien de séances de sport par semaine pour voir des résultats ?
 - [ ] Mars — Coach sportif à domicile ou salle de sport : que choisir ?
 - [ ] Avril — Crédit d'impôt pour un coach sportif à domicile : comment ça marche (services à la personne, avance immédiate de 50 %)

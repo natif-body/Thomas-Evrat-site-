@@ -1,6 +1,6 @@
-# Le Mag — file d'attente des sujets (1 article par mois)
+# Le Mag — file d'attente des sujets (1 article par semaine)
 
-Prendre le premier sujet non coché, puis le cocher (`[x]` + date + slug) dans le même commit que l'article.
+Prendre le premier sujet non coché adapté à la saison (sauter provisoirement un sujet hors saison, ex. « vacances » en hiver), puis le cocher (`[x]` + date + slug) dans le même commit que l'article.
 Si la liste est épuisée : proposer un nouveau sujet utile aux clients d'un coach sportif à domicile
 (sport santé, perte de poids, dos, seniors, Pilates, motivation, crédit d'impôt…), sans doublon avec les articles existants.
 

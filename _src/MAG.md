@@ -1,4 +1,4 @@
-# Publication mensuelle d'un article du Mag — mode opératoire
+# Publication hebdomadaire d'un article du Mag — mode opératoire
 
 Site : https://www.evrat-coach.fr (GitHub Pages, dépôt natif-body/Thomas-Evrat-site-).
 Le site est **généré** par `_src/build.py` (ne jamais modifier les .html à la main).
@@ -6,7 +6,7 @@ GitHub Pages publie la branche `claude/remove-intervention-zone-QiOmL` ; `main` 
 Les dossiers commençant par `_` ne sont pas publiés (Jekyll les ignore).
 
 ## 1. Choisir le sujet
-Ouvrir `_src/mag/SUJETS.md`, prendre le premier sujet non coché.
+Ouvrir `_src/mag/SUJETS.md`, prendre le premier sujet non coché adapté à la saison. Vérifier dans `_src/mag/` et `_src/build.py` (ARTICLES) qu'aucun article existant ne vise déjà le même mot-clé principal (éviter la cannibalisation). Si la liste est épuisée, ajouter 4 à 6 nouveaux sujets distincts en fin de liste.
 
 ## 2. Écrire l'article (fichier `_src/mag/AAAA-MM-<slug>.json`)
 ```json

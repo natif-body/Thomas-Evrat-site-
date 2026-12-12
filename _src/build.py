@@ -1042,6 +1042,10 @@ conseils_body = f"""
 {cta_band()}
 """
 
+def fr_date(d):
+    y, m, j = d.split("-")
+    mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][int(m) - 1]
+    return f"{int(j)}{'er' if j == '01' else ''} {mois} {y}"
 def article_body(a):
     others = [x for x in ARTICLES if x is not a]
     return f"""
@@ -1049,7 +1053,7 @@ def article_body(a):
   <header class="wrap narrow post-head">
     {eyebrow(a['cat'] + " · " + str(a['min']) + " min de lecture")}
     <h1 class="display xl">{a['title']}</h1>
-    <p class="post-by"><img src="img/thomas-evrat-coach-sportif-portrait.jpg" alt="Thomas Evrat" width="44" height="44"><span>Par <a href="votre-coach.html">Thomas Evrat</a>, coach sportif à domicile · 7 décembre 2026</span></p>
+    <p class="post-by"><img src="img/thomas-evrat-coach-sportif-portrait.jpg" alt="Thomas Evrat" width="44" height="44"><span>Par <a href="votre-coach.html">Thomas Evrat</a>, coach sportif à domicile · <time datetime="{a['date']}">{fr_date(a['date'])}</time></span></p>
   </header>
   <figure class="wrap narrow post-img"><img src="img/{a['img']}" alt="{a['alt']}" width="1092" height="1120" fetchpriority="high"></figure>
   <div class="wrap narrow prose">{a['body']}

@@ -384,6 +384,22 @@ for _f in sorted(_glob.glob(_os.path.join(_MAG, "*.json"))):
 ARTICLES.sort(key=lambda a: a["date"], reverse=True)
 ART_DATE = {a["slug"] + ".html": a["date"] for a in ARTICLES}
 ARTICLE_SLUGS = {a["slug"] + ".html" for a in ARTICLES}
+import re as _re, unicodedata as _ud
+_STOP = {"votre","vous","pour","avec","dans","plus","sans","comme","quoi","quels","quelles","cette","entre","chez","coach","sportif","domicile","conseils","thomas","evrat","lyon","sport"}
+def _toks(t):
+    t = _ud.normalize("NFD", _re.sub(r"<[^>]+>", " ", t.lower()))
+    t = "".join(ch for ch in t if not _ud.combining(ch))
+    return {w[:6] for w in _re.findall(r"[a-z]{5,}", t) if w not in _STOP}
+def _atoks(a): return _toks(a["title"] + " " + a["desc"] + " " + a["cat"])
+def related(a, n=3):
+    """Articles les plus proches : même catégorie, puis mots communs, puis les plus récents."""
+    ta = _atoks(a)
+    others = [x for x in ARTICLES if x is not a]
+    return sorted(others, key=lambda x: (x["cat"] != a["cat"], -len(ta & _atoks(x)), [-ord(ch) for ch in x["date"]]))[:n]
+def city_articles(c, n=3):
+    """Articles du Mag les plus en rapport avec les besoins cités sur la page de la ville."""
+    tc = _toks(c["intro"] + " " + c["focus"])
+    return sorted(ARTICLES, key=lambda x: (-len(tc & _atoks(x)), [-ord(ch) for ch in x["date"]]))[:n]
 
 # ---------- gabarit ----------
 NAV = [("votre-coach.html", "Votre coach"), ("prestations.html", "Prestations"),
@@ -421,7 +437,11 @@ def page(slug, title, desc, body, h_active="", extra_ld=None, crumbs=None):
     title, desc = SEO.get(slug, (title, desc))
     url = SITE + "/" + ("" if slug == "index.html" else slug)
     is_art = slug in ARTICLE_SLUGS
-    og_img = SITE + "/img/og-image.jpg"
+    og_img = SITE + "/img/og-image.jpg"; og_w, og_h = 1200, 630
+    og_alt = "Thomas Evrat, coach sportif à domicile dans le sud-ouest lyonnais"
+    if is_art:
+        _art = next(x for x in ARTICLES if x["slug"] + ".html" == slug)
+        og_img = SITE + "/img/" + _art["img"]; og_w = og_h = 1200; og_alt = _art["alt"]
     preload = ""
     if slug == "index.html":
         preload = '<link rel="preload" as="image" href="img/thomas-evrat-accroupi-mobile.webp" media="(max-width:760px)" fetchpriority="high"><link rel="preload" as="image" href="img/thomas-evrat-coach-sportif-domicile.webp" media="(min-width:761px)" fetchpriority="high">'
@@ -464,14 +484,15 @@ def page(slug, title, desc, body, h_active="", extra_ld=None, crumbs=None):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_img}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Thomas Evrat, coach sportif à domicile dans le sud-ouest lyonnais">
+<meta property="og:image:width" content="{og_w}">
+<meta property="og:image:height" content="{og_h}">
+<meta property="og:image:alt" content="{og_alt}">
 {art_meta}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{og_img}">
+<meta name="twitter:image:alt" content="{og_alt}">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1025,6 +1046,15 @@ def city_body(c):
     <ul class="tags">{near}<li class="more"><a href="contact.html#zones">Toutes les communes</a></li></ul>
   </div>
 </section>
+
+<section class="section" aria-labelledby="c4">
+  <div class="wrap">
+    {eyebrow("Le Mag · Conseils de coach")}
+    <h2 class="display sm" id="c4">Mes conseils pour <span>bien démarrer</span></h2>
+    <div class="arts" style="margin-top:32px">{"".join(art_card(x) for x in city_articles(c))}</div>
+    <p style="margin-top:24px"><a class="more-link" href="blog.html">Tous les articles du Mag {ic(I['arrow'],14)}</a></p>
+  </div>
+</section>
 {cta_band()}
 """
 
@@ -1047,7 +1077,7 @@ def fr_date(d):
     mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][int(m) - 1]
     return f"{int(j)}{'er' if j == '01' else ''} {mois} {y}"
 def article_body(a):
-    others = [x for x in ARTICLES if x is not a]
+    others = related(a)
     return f"""
 <article class="post">
   <header class="wrap narrow post-head">
@@ -1060,6 +1090,7 @@ def article_body(a):
     <div class="post-cta">
       <h2>Envie d'être accompagné chez vous ?</h2>
       <p>Réservez votre bilan de forme gratuit : 30 minutes pour faire le point sur vos objectifs et construire votre programme.</p>
+      <p class="post-zones">Coaching sportif à domicile à {", ".join(f'<a href="{c["slug"]}.html">{c["name"]}</a>' for c in CITIES)} et dans tout le sud-ouest lyonnais.</p>
       {btn("Réserver votre bilan de forme")}
     </div>
   </div>
@@ -1067,7 +1098,7 @@ def article_body(a):
 <section class="section" aria-labelledby="more-t">
   <div class="wrap">
     <h2 class="display sm" id="more-t">À lire <span>aussi</span></h2>
-    <div class="arts two">{"".join(art_card(x) for x in others)}</div>
+    <div class="arts" style="margin-top:32px">{"".join(art_card(x) for x in others)}</div>
   </div>
 </section>
 """
@@ -1105,11 +1136,12 @@ HERO_IMG = {"index.html": "thomas-evrat-coach-sportif-domicile.jpg", "votre-coac
             "prestations.html": "coaching-trx-a-domicile.jpg", "tarifs.html": "thomas-evrat-ballon-kettlebell.jpg", "contact.html": "coaching-gainage-a-domicile.jpg"}
 for _a in ARTICLES: HERO_IMG[_a["slug"] + ".html"] = _a["img"]
 for _c in CITIES: HERO_IMG[_c["slug"] + ".html"] = "coaching-gainage-a-domicile.jpg"
+for _c in CITIES: ART_DATE.setdefault(_c["slug"] + ".html", max(x["date"] for x in city_articles(_c)))
 def _u(s):
     loc = f"{SITE}/{'' if s == 'index.html' else s}"
     pr = '1.0' if s == 'index.html' else '0.9' if s in ('tarifs.html','prestations.html','contact.html','votre-coach.html') else '0.7'
     im = f"<image:image><image:loc>{SITE}/img/{HERO_IMG[s]}</image:loc></image:image>" if s in HERO_IMG else ""
-    return f"  <url><loc>{loc}</loc><lastmod>{max(ART_DATE.get(s, '2026-12-08'), '2026-12-08') if s != 'blog.html' else max(max(ART_DATE.values()), '2026-12-08')}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority>{im}</url>\n"
+    return f"  <url><loc>{loc}</loc><lastmod>{max(ART_DATE.get(s, '2026-12-08'), '2026-12-08') if s != 'blog.html' else max(max(x["date"] for x in ARTICLES), '2026-12-08')}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority>{im}</url>\n"
 urls = "".join(_u(s) for s, *_ in PAGES if s != "mentions-legales.html")
 open("sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n{urls}</urlset>\n')
 open("site.webmanifest", "w").write(json.dumps({"name": "Thomas Evrat — Coach sportif à domicile", "short_name": "Evrat Coach", "start_url": "/", "display": "standalone",
@@ -1130,7 +1162,9 @@ open("llms.txt", "w").write(f"""# Thomas Evrat — Coach sportif à domicile (E.
 - [Tarifs]({SITE}/tarifs.html)
 - [Contact et bilan gratuit]({SITE}/contact.html)
 - [Le Mag]({SITE}/blog.html)
-""")
+
+## Le Mag (articles)
+""" + "".join(f"- [{a['title']}]({SITE}/{a['slug']}.html) : {a['desc']}\n" for a in ARTICLES))
 open("favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#0B0B0B"/><path d="M16 27s-10-6-10-14a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 13c0 8-10 14-10 14z" fill="#B8261D"/><path d="M8 16h5l1.5-3 2.5 6 1.5-3H24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>')
 
 # ajuste width/height des <img> aux vraies dimensions (évite les décalages de mise en page)

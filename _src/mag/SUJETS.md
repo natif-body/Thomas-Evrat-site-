@@ -5,7 +5,7 @@ Si la liste est épuisée : proposer un nouveau sujet utile aux clients d'un coa
 (sport santé, perte de poids, dos, seniors, Pilates, motivation, crédit d'impôt…), sans doublon avec les articles existants.
 
 - [x] (2026-12-12, bonnes-resolutions-sportives) Janvier — Bonnes résolutions sportives : comment tenir au-delà de février (motivation, régularité, objectifs réalistes)
-- [ ] Février — Combien de séances de sport par semaine pour voir des résultats ?
+- [x] (2026-12-15, combien-de-seances-de-sport-par-semaine) Février — Combien de séances de sport par semaine pour voir des résultats ?
 - [ ] Mars — Coach sportif à domicile ou salle de sport : que choisir ?
 - [ ] Avril — Crédit d'impôt pour un coach sportif à domicile : comment ça marche (services à la personne, avance immédiate de 50 %)
 - [ ] Mai — Préparer l'été sans régime miracle : renforcement, cardio et alimentation

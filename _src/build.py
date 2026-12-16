@@ -195,7 +195,9 @@ def stars():
 REVIEWS = [
     ("Pierre", "Client coaching à domicile", "« Thomas est le coach qui m'a permis de <strong>perdre 16kg</strong>. À plus de 50 ans, je pensais que cela serait difficile et pourtant c'est une réussite. Mais j'ai gagné bien plus que ça : un corps musclé, une énergie retrouvée et une vraie confiance en moi.</p><p><strong>Thomas m'a aidé à devenir la meilleure version de moi-même.</strong> Je recommande Thomas Evrat pour son accompagnement sur le plan sportif et nutritionnel. »"),
 ]
-GOOGLE_URL = ""  # lien de votre fiche Google (ex. https://g.page/r/...) : affiche le bouton « Voir tous les avis »
+GOOGLE_URL = "https://share.google/JtmXf1cVXwkMWPiai"  # lien de votre fiche Google (ex. https://g.page/r/...) : affiche le bouton « Voir tous les avis »
+AVIS_HREF = GOOGLE_URL or "tarifs.html#avis"
+AVIS_ATTR = ' target="_blank" rel="noopener"' if GOOGLE_URL else ""
 
 def review_block():
     figs = "".join(f"""
@@ -527,7 +529,7 @@ def page(slug, title, desc, body, h_active="", extra_ld=None, crumbs=None):
       <p>Coach sportif à domicile · Sport santé & bien-être · Sud-Ouest lyonnais, depuis 2017.</p>
       <div class="soc">{soc}</div>
     </div>
-    <div><p class="ftr-t">Navigation</p><p class="ftr-links"><a href="index.html">Accueil</a><a href="votre-coach.html">Votre coach</a><a href="prestations.html">Prestations</a><a href="tarifs.html">Tarifs</a><a href="tarifs.html#avis">Avis Google</a><a href="blog.html">Le Mag</a><a href="contact.html">Contact</a></p></div>
+    <div><p class="ftr-t">Navigation</p><p class="ftr-links"><a href="index.html">Accueil</a><a href="votre-coach.html">Votre coach</a><a href="prestations.html">Prestations</a><a href="tarifs.html">Tarifs</a><a href="{AVIS_HREF}"{AVIS_ATTR}>Avis Google</a><a href="blog.html">Le Mag</a><a href="contact.html">Contact</a></p></div>
     <div><p class="ftr-t">Coach à domicile</p><p class="ftr-links">{CITY_LINKS}</p></div>
     <div><p class="ftr-t">Contact</p><p class="ftr-links"><a href="{TEL_HREF}">{TEL}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="https://www.google.com/maps/search/?api=1&query=2+rue+des+vents+du+sud+69530+Brignais" target="_blank" rel="noopener"><span class="addr">2&nbsp;rue des vents du sud</span><span class="addr">69530&nbsp;Brignais</span></a><span class="muted">Sud-Ouest Lyonnais · À domicile</span></p></div>
     <div><p class="ftr-t">Informations légales</p><p class="ftr-links"><span>SIRET : 833 753 098 00023</span><span>SAP : SAP833753098</span><a href="mentions-legales.html">Mentions légales</a></p></div>
@@ -644,7 +646,7 @@ index_body = f"""
       <p class="hero-sub">Coach Sportif à Domicile | Sport Santé & Bien-être</p>
       <p class="hero-lead">Depuis 2017, j'accompagne des femmes et des hommes dans tout le sud-ouest lyonnais à reprendre le sport <strong>directement chez eux</strong> avec une approche tournée vers la santé, le bien-être et des résultats durables.</p>
       <div class="actions">{btn("Réserver votre bilan de forme")}<a class="btn btn-ghost" href="{TEL_HREF}">{TEL}</a></div>
-      <p class="rating">{stars()} 5/5 · Avis Google</p>
+      <p class="rating"><a href="{AVIS_HREF}"{AVIS_ATTR}>{stars()} 5/5 · Avis Google</a></p>
     </div>
     <figure class="hero-img">
       <picture><source media="(max-width:760px)" srcset="img/thomas-evrat-accroupi-mobile.webp" type="image/webp"><source media="(max-width:760px)" srcset="img/thomas-evrat-accroupi-mobile.jpg"><source srcset="img/thomas-evrat-coach-sportif-domicile.webp" type="image/webp"><img fetchpriority="high" src="img/thomas-evrat-coach-sportif-domicile.jpg" alt="Thomas Evrat, coach sportif à domicile à Brignais et dans le sud-ouest lyonnais" width="868" height="1288"></picture>
@@ -748,9 +750,9 @@ index_body = f"""
 <section class="section" id="avis" aria-label="Avis Google">
   <div class="wrap">
     <figure class="avis-line">
-      <p class="stars-big">{stars()}<span>5/5 · Avis Google</span></p>
+      <p class="stars-big"><a href="{AVIS_HREF}"{AVIS_ATTR}>{stars()}<span>5/5 · Avis Google</span></a></p>
       <blockquote>« Thomas est le coach qui m'a permis de perdre 16kg. À plus de 50 ans, je pensais que cela serait difficile et pourtant c'est une réussite. »</blockquote>
-      <figcaption>Pierre, client coaching à domicile · <a href="tarifs.html#avis">Lire l'avis complet</a></figcaption>
+      <figcaption>Pierre, client coaching à domicile · <a href="{AVIS_HREF}"{AVIS_ATTR}>Voir les avis Google</a></figcaption>
     </figure>
   </div>
 </section>
@@ -1003,7 +1005,7 @@ def city_body(c):
       <h1 class="display xl">Coach sportif à domicile <span>à {c["name"]}</span></h1>
       <p class="hero-lead">{c["intro"]}</p>
       <div class="actions">{btn("Réserver votre bilan de forme")}<a class="btn btn-ghost" href="{TEL_HREF}">{TEL}</a></div>
-      <p class="rating">{stars()} 5/5 · Avis Google</p>
+      <p class="rating"><a href="{AVIS_HREF}"{AVIS_ATTR}>{stars()} 5/5 · Avis Google</a></p>
     </div>
     <figure class="photo"><img src="img/coaching-gainage-a-domicile.jpg" alt="Séance de coaching sportif à domicile à {c['name']}" width="1400" height="1085" fetchpriority="high"></figure>
   </div>
@@ -1112,7 +1114,7 @@ PAGES.append(("blog.html", "Le Mag : conseils sport & santé d'un coach sportif 
     "Reprendre le sport après 50 ans, soulager le mal de dos, perdre du poids à la maison : les conseils de Thomas Evrat, coach sportif à domicile dans le sud-ouest lyonnais.",
     conseils_body, "blog.html", None, [("blog.html","Le Mag")]))
 for a in ARTICLES:
-    PAGES.append((a["slug"] + ".html", a["title"] + " | Thomas Evrat", a["desc"], article_body(a), "blog.html",
+    PAGES.append((a["slug"] + ".html", (a["title"] + " | Thomas Evrat") if len(a["title"]) <= 45 else a["title"], a["desc"], article_body(a), "blog.html",
         [{"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["desc"],"image":SITE+"/img/"+a["img"],
           "datePublished":a["date"],"dateModified":a["date"],"inLanguage":"fr-FR",
           "author":{"@type":"Person","@id":SITE+"/#thomas","name":"Thomas Evrat","url":SITE+"/votre-coach.html","jobTitle":"Coach sportif à domicile"},"publisher":{"@type":"Organization","name":"Thomas Evrat — Coach sportif à domicile","logo":{"@type":"ImageObject","url":SITE+"/img/logo-evrat-thomas.png"}},"articleSection":"Le Mag",
